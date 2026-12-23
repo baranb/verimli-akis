@@ -56,7 +56,7 @@ function embed(v){
   if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0`,tall:v.type==='short',k:'yt'};
   if(m=u.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))return{src:`https://www.instagram.com/${m[1]==='reels'?'reel':m[1]}/${m[2]}/embed`,tall:true,k:'ig'};
   if(m=u.match(/tiktok\.com\/.*\/video\/(\d+)/))return{src:`https://www.tiktok.com/embed/v2/${m[1]}`,tall:true,k:'tt'};
-  if(m=u.match(/(?:twitter|x)\.com\/[\w]+\/status\/(\d+)/))return{src:`https://platform.twitter.com/embed/Tweet.html?id=${m[1]}&theme=dark&dnt=true`,tall:v.type!=='video',k:'x'};
+  if(m=u.match(/(?:twitter|x)\.com\/[\w]+\/status\/(\d+)/))return{src:`https://platform.twitter.com/embed/Tweet.html?id=${m[1]}&theme=dark&dnt=true`,tall:true,k:'x'};
   return null;
 }
 const day=d=>{if(!d)return'';const[y,m,g]=d.split('-').map(Number);const t=new Date(y,m-1,g),n=new Date();n.setHours(0,0,0,0);const df=Math.round((n-t)/864e5);return df===0?'Bugün':df===1?'Dün':t.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})};
