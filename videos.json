@@ -1,1 +1,80 @@
-[]
+[
+ {
+  "id": "20261223-1",
+  "platform": "X",
+  "creator": "tobi lutke (@tobi, Shopify CEO)",
+  "duration": "26 sn",
+  "title": "Shopify Shell önizlemesi: işletmen için ajan tabanlı yazılım",
+  "top": true,
+  "url": "https://x.com/tobi/status/2135028385739080110",
+  "why": "21 Aralık'ta çıkan Shell, AI ajanlarının mağaza verisiyle özel uygulama/sayfa/otomasyon kurmasını sağlıyor; Aurelya ve Ferahla için doğrudan örnek.",
+  "rank": 1,
+  "date": "2026-12-23",
+  "type": "video"
+ },
+ {
+  "id": "20261223-2",
+  "platform": "YouTube",
+  "creator": "",
+  "duration": "",
+  "title": "Claude Opus 5.6: What You Get vs What You Don't",
+  "top": true,
+  "url": "https://www.youtube.com/watch?v=r670vsYKH00",
+  "why": "Yeni Opus 5.6'yı 7 gerçek görevde test ediyor; neyi iyi yaptığını ve kaçırdığı detayı somut gösteriyor.",
+  "rank": 2,
+  "date": "2026-12-23",
+  "type": "video"
+ },
+ {
+  "id": "20261223-3",
+  "platform": "YouTube",
+  "creator": "",
+  "duration": "",
+  "title": "Shopify Shell: Agents Build Your Shop",
+  "top": false,
+  "url": "https://www.youtube.com/watch?v=-wkp_wcFvZE",
+  "why": "Shell'in nasıl kullanıldığını adım adım anlatan inceleme; e-ticaret operasyonunu ajanlarla kurmak için pratik.",
+  "rank": 3,
+  "date": "2026-12-23",
+  "type": "video"
+ },
+ {
+  "id": "20261223-4",
+  "platform": "YouTube",
+  "creator": "",
+  "duration": "",
+  "title": "Claude Opus 5.6 vs Opus 5.5: 4 Tests, Real Results",
+  "top": false,
+  "url": "https://www.youtube.com/watch?v=05AWqWtjF9g",
+  "why": "Aynı görevlerde eski/yeni modeli yan yana karşılaştırıyor; yükseltmenin gerçek farkını görmek için.",
+  "rank": 4,
+  "date": "2026-12-23",
+  "type": "video"
+ },
+ {
+  "id": "20261223-5",
+  "platform": "X",
+  "creator": "Claude (@claudeai)",
+  "duration": "",
+  "title": "Opus 5.6 ile koddan simülasyon: sekoya ormanından atomlara kesintisiz zoom",
+  "top": false,
+  "url": "https://x.com/claudeai/status/2135097194029949001",
+  "why": "Resmi lansman demosu; modelin kodla görsel/simülasyon üretme yeteneğini gösteriyor (Shorts görselleri için fikir).",
+  "rank": 5,
+  "date": "2026-12-23",
+  "type": "video"
+ },
+ {
+  "id": "20261223-6",
+  "platform": "YouTube",
+  "creator": "",
+  "duration": "",
+  "title": "AI News 22 Dec 2026: House Passes Chip Bill, Anthropic Claude 5.6, OpenAI Agents Go Off Task",
+  "top": false,
+  "url": "https://www.youtube.com/watch?v=dmczpxxCe0Y",
+  "why": "Günün AI gelişmelerini tek videoda özetliyor.",
+  "rank": 6,
+  "date": "2026-12-23",
+  "type": "video"
+ }
+]
