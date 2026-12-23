@@ -1,0 +1,219 @@
+[
+ {
+  "name": "Diamond Tema",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/@DiamondTema",
+  "category": "Genel kültür",
+  "why": "Din, bilim, tarih ve felsefe üzerine uzun, araştırmalı anlatımlar."
+ },
+ {
+  "name": "ERLİK",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/results?search_query=ERLİK",
+  "category": "Genel kültür",
+  "why": "Gündem, toplum ve hayat üzerine sohbet tarzı içerikler."
+ },
+ {
+  "name": "Barış Özcan",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/@barisozcan",
+  "category": "AI & teknoloji",
+  "why": "Bilim, sanat ve teknolojiyi sade ve emek kokan videolarla anlatıyor."
+ },
+ {
+  "name": "Evrim Ağacı",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/results?search_query=Evrim+Ağacı",
+  "category": "Tarih & bilim",
+  "why": "Türkiye'nin en köklü bilim iletişimi kanallarından."
+ },
+ {
+  "name": "Emrah Safa Gürkan",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/results?search_query=Emrah+Safa+Gürkan",
+  "category": "Tarih & bilim",
+  "why": "Akademisyen tarihçiden Osmanlı ve Akdeniz tarihi."
+ },
+ {
+  "name": "TRT Belgesel",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/@trtbelgesel",
+  "category": "Tarih & bilim",
+  "why": "Tarih, doğa ve kültür belgeselleri arşivi."
+ },
+ {
+  "name": "Hypatia Bilim",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/results?search_query=Hypatia+Bilim",
+  "category": "Tarih & bilim",
+  "why": "İlginç bilim sorularına kısa ve net cevaplar."
+ },
+ {
+  "name": "Tek Çare Uzaysa",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/results?search_query=Tek+Çare+Uzaysa",
+  "category": "Tarih & bilim",
+  "why": "Uzay ve astronomi; düzenli canlı soru-cevap yayınları."
+ },
+ {
+  "name": "Bebar Bilim",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/results?search_query=Bebar+Bilim",
+  "category": "Tarih & bilim",
+  "why": "Bilimi eğlenceli deneyler ve anlatımla öğretiyor."
+ },
+ {
+  "name": "Ozan Sihay",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/OzanSihay",
+  "category": "AI & teknoloji",
+  "why": "ChatGPT, Gemini, Kling vb. AI araçları için Türkçe uygulamalı rehberler."
+ },
+ {
+  "name": "Emre Çakan",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/@ecakancom",
+  "category": "AI & teknoloji",
+  "why": "Her Short'ta tek bir AI aracını kısa ve uygulanabilir anlatıyor."
+ },
+ {
+  "name": "Mükellef",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/results?search_query=Mükellef+şirket+kuruluşu",
+  "category": "İş & girişim",
+  "why": "Şirket kurma, vergi ve muhasebe üzerine pratik bilgiler."
+ },
+ {
+  "name": "Kurzgesagt",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/@kurzgesagt",
+  "category": "Tarih & bilim",
+  "why": "Bilimi animasyonla anlatan dünyanın en iyi kanallarından (İngilizce)."
+ },
+ {
+  "name": "Veritasium",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/@veritasium",
+  "category": "Tarih & bilim",
+  "why": "Fizik ve mühendislik sorularını deneylerle araştırıyor (İngilizce)."
+ },
+ {
+  "name": "Y Combinator",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/@ycombinator",
+  "category": "İş & girişim",
+  "why": "Startup kurma üzerine dünyanın en iyi kaynaklarından (İngilizce)."
+ },
+ {
+  "name": "3D Musketeers",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/@3DMusketeers",
+  "category": "Üretim & kendin yap",
+  "why": "3D baskı işi, yazıcı incelemeleri ve iş ipuçları (İngilizce)."
+ },
+ {
+  "name": "Binansör",
+  "platform": "YouTube",
+  "url": "https://www.youtube.com/results?search_query=Binansör+Masası",
+  "category": "Kripto & finans",
+  "why": "Haftalık Türkçe kripto piyasa okuması."
+ },
+ {
+  "name": "@thewhygraph.tr",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/thewhygraph.tr/",
+  "category": "Kripto & finans",
+  "why": "Ekonomi kavramlarını tarihten örneklerle anlatan Reels."
+ },
+ {
+  "name": "@aliarda.sivgin",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/aliarda.sivgin/",
+  "category": "Tarih & bilim",
+  "why": "Günlük hayattaki fizik ve mühendislik."
+ },
+ {
+  "name": "@everytimebilgi",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/everytimebilgi/",
+  "category": "Genel kültür",
+  "why": "Kısa genel kültür bilgileri."
+ },
+ {
+  "name": "@haritaanlaticisi",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/haritaanlaticisi/",
+  "category": "Tarih & bilim",
+  "why": "Haritalarla tarih ve coğrafya."
+ },
+ {
+  "name": "@iktisatzihni",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/iktisatzihni/",
+  "category": "Kripto & finans",
+  "why": "İktisat kavramlarını sade anlatıyor."
+ },
+ {
+  "name": "@porima3d",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/porima3d/",
+  "category": "Üretim & kendin yap",
+  "why": "Fonksiyonel 3D baskı ürün fikirleri."
+ },
+ {
+  "name": "@capital.code.ar",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/capital.code.ar/",
+  "category": "Kripto & finans",
+  "why": "Kripto temel kavramlarını kısa anlatıyor."
+ },
+ {
+  "name": "@isin.hesabi",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@isin.hesabi",
+  "category": "İş & girişim",
+  "why": "İş kurmanın maliyetini kalem kalem hesaplıyor."
+ },
+ {
+  "name": "@kurusdefteri",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@kurusdefteri",
+  "category": "İş & girişim",
+  "why": "Küçük işletmelerin gerçek gelir-gider hesapları."
+ },
+ {
+  "name": "@haritalarla.ogr",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@haritalarla.ogr",
+  "category": "Tarih & bilim",
+  "why": "Haritalarla tarih anlatımı."
+ },
+ {
+  "name": "@ersmedya",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@ersmedya",
+  "category": "İçerik üretimi",
+  "why": "Kurgu ve video anlatımı ipuçları."
+ },
+ {
+  "name": "@arkaslan.media",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@arkaslan.media",
+  "category": "İçerik üretimi",
+  "why": "İzlenme süresini artıran kurgu teknikleri."
+ },
+ {
+  "name": "Brian Armstrong",
+  "platform": "X",
+  "url": "https://x.com/brian_armstrong",
+  "category": "İş & girişim",
+  "why": "Coinbase kurucusundan girişimcilik ve kripto görüşleri."
+ },
+ {
+  "name": "Dan Shipper",
+  "platform": "X",
+  "url": "https://x.com/danshipper",
+  "category": "AI & teknoloji",
+  "why": "Yeni AI ürünlerinin gerçek kullanım denemeleri."
+ }
+]

@@ -20,11 +20,14 @@ button,a.b{font:600 14px Inter,system-ui,sans-serif;border:0;border-radius:999px
 button[aria-pressed=true]{background:#fff;color:#000}
 header{position:fixed;top:0;left:0;right:0;z-index:5;padding:6px 0 10px;padding-top:max(6px,env(safe-area-inset-top));background:linear-gradient(#000e 70%,#0000)}
 .row{display:flex;gap:6px;overflow-x:auto;padding:4px 12px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.row button{flex:none}
-.top1{display:flex;align-items:center;gap:8px;padding:0 12px}
+.top1{display:flex;align-items:center;gap:6px;padding:0 12px}
+.srch{padding:6px 12px 2px}.srch input{width:100%;font:16px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:0;background:#ffffff1f;color:#fff}.srch input::placeholder{color:#aaa}
+#kan{height:100dvh;overflow-y:auto;padding:calc(168px + env(safe-area-inset-top)) 12px 30px;display:none}
+.k{max-width:720px;margin:0 auto 10px;background:#141414;border-radius:16px;padding:14px 16px}.k h3{margin:0 0 4px;font:700 18px 'Space Grotesk',sans-serif}.k p{margin:0 0 10px;color:#cfd2da;font-size:14px}
 header h1{font:700 22px 'Space Grotesk',sans-serif;margin:0;flex:1}
 header button{min-height:34px;font-size:13px;padding:0 12px}
 #feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory}
-.c{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding:calc(124px + env(safe-area-inset-top)) 0 calc(10px + env(safe-area-inset-bottom));position:relative}
+.c{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding:calc(168px + env(safe-area-inset-top)) 0 calc(10px + env(safe-area-inset-bottom));position:relative}
 .v{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0a0a0a}
 .v iframe{border:0;background:#111}
 .w iframe{width:100%;aspect-ratio:16/9;max-height:100%}
@@ -45,19 +48,22 @@ header button{min-height:34px;font-size:13px;padding:0 12px}
 </style>
 </head>
 <body>
-<header><div class="top1"><h1>Öz</h1><button id="fAll" aria-pressed="true">Tümü</button><button id="fNew" aria-pressed="false">Yeni</button><button id="fSave" aria-pressed="false">Kayıtlı</button></div><div class="row" id="plat"></div><div class="row" id="cats"></div></header>
-<main id="feed"><div class="e"><div><h2>Yükleniyor…</h2></div></div></main>
+<header><div class="top1"><h1>Öz</h1><button id="fAll" aria-pressed="true">Tümü</button><button id="fNew" aria-pressed="false">Yeni</button><button id="fSave" aria-pressed="false">Kayıtlı</button><button id="fKan" aria-pressed="false">Kanallar</button></div><div class="srch"><input id="q" type="search" placeholder="Ara: konu, kanal, kelime…" autocomplete="off"></div><div class="row" id="plat"></div><div class="row" id="cats"></div></header>
+<div id="kan"></div><main id="feed"><div class="e"><div><h2>Yükleniyor…</h2></div></div></main>
 <script>
 {
 const feed=document.getElementById('feed');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let st={seen:{},saved:{}};try{Object.assign(st,JSON.parse(localStorage.getItem('akis')||'{}'))}catch(e){}
 const keep=()=>{try{localStorage.setItem('akis',JSON.stringify(st))}catch(e){}};
-let vids=[],mode='all',plat='',cat='';
+let vids=[],mode='all',plat='',cat='',q='',view='feed',chans=[];
+const norm=t=>String(t||'').toLocaleLowerCase('tr');
+const hit=v=>!q||norm([v.title,v.why,v.creator,v.category,v.platform,v.name].join(' ')).includes(q);
 const PL=[['','Hepsi'],['yt','YouTube'],['tt','TikTok'],['ig','Instagram'],['x','X']];
 const pk=v=>embed(v)?.k||({youtube:'yt',tiktok:'tt',instagram:'ig',x:'x'}[(v.platform||'').toLowerCase()]||'');
-function chips(){const base=vids.filter(v=>!plat||pk(v)===plat);const cs=[...new Set(base.map(v=>v.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));if(cat&&!cs.includes(cat))cat='';
- document.getElementById('plat').innerHTML=PL.map(([k,n])=>`<button data-p="${k}" aria-pressed="${plat===k}">${n} ${vids.filter(v=>!k||pk(v)===k).length}</button>`).join('');
+const ck=c=>({YouTube:'yt',TikTok:'tt',Instagram:'ig',X:'x'}[c.platform]||'');
+function chips(){const src=view==='kan'?chans:vids,kf=view==='kan'?ck:pk;const base=src.filter(v=>!plat||kf(v)===plat);const cs=[...new Set(base.map(v=>v.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));if(cat&&!cs.includes(cat))cat='';
+ document.getElementById('plat').innerHTML=PL.map(([k,n])=>`<button data-p="${k}" aria-pressed="${plat===k}">${n} ${src.filter(v=>!k||kf(v)===k).length}</button>`).join('');
  document.getElementById('cats').innerHTML=['',...cs].map(c=>`<button data-c="${esc(c)}" aria-pressed="${cat===c}">${c?esc(c)+' '+base.filter(v=>v.category===c).length:'Tüm konular'}</button>`).join('');}
 document.querySelector('header').addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-c]');if(!b)return;if('p' in b.dataset)plat=b.dataset.p;else cat=b.dataset.c;render();feed.scrollTo({top:0})});
 
@@ -74,7 +80,7 @@ function embed(v){
 const day=d=>{if(!d)return'';const[y,m,g]=d.split('-').map(Number);const t=new Date(y,m-1,g),n=new Date();n.setHours(0,0,0,0);const df=Math.round((n-t)/864e5);return df===0?'Bugün':df===1?'Dün':t.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})};
 
 function render(){
-  chips();const list=vids.filter(v=>(!plat||pk(v)===plat)&&(!cat||v.category===cat)).filter(v=>mode==='all'||(mode==='new'&&!st.seen[v.id])||(mode==='save'&&st.saved[v.id]));
+  chips();if(view==='kan'){renderKan();return}feed.style.display='';document.getElementById('kan').style.display='none';const list=vids.filter(v=>(!plat||pk(v)===plat)&&(!cat||v.category===cat)&&hit(v)).filter(v=>mode==='all'||(mode==='new'&&!st.seen[v.id])||(mode==='save'&&st.saved[v.id]));
   if(!list.length){feed.innerHTML=`<div class="e"><div><h2>${mode==='save'?'Kaydedilen yok':mode==='new'?'Hepsini izledin':'Henüz video yok'}</h2><p>${mode==='all'?'Her sabah yeni videolar buraya gelir.':''}</p></div></div>`;return}
   feed.innerHTML=list.map(v=>{const e=embed(v),ok=/^https:\/\//.test(v.url||'');return `<section class="c ${st.seen[v.id]?'seen':''}" data-id="${esc(v.id)}" data-src="${e?esc(e.src):''}">
   <div class="v ${e&&e.tall?'t':'w'}"><span class="ph">${e?'Video yükleniyor…':'Bu video burada oynatılamıyor'}</span></div>
@@ -102,9 +108,14 @@ function watch(){
 feed.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const c=b.closest('.c'),id=c.dataset.id,k=b.dataset.a==='save'?'saved':'seen';
   if(st[k][id])delete st[k][id];else st[k][id]=1;keep();
   b.setAttribute('aria-pressed',!!st[k][id]);b.textContent=k==='saved'?(st[k][id]?'Kaydedildi':'Kaydet'):(st[k][id]?'İzlendi':'İzledim');c.classList.toggle('seen',!!st.seen[id]);});
-const tabs={fAll:'all',fNew:'new',fSave:'save'};
-for(const id in tabs)document.getElementById(id).addEventListener('click',()=>{mode=tabs[id];for(const j in tabs)document.getElementById(j).setAttribute('aria-pressed',j===id);render();feed.scrollTo({top:0})});
-addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();feed.scrollBy({top:(e.key==='ArrowDown'?1:-1)*feed.clientHeight,behavior:'smooth'})}});
+function renderKan(){feed.style.display='none';const el=document.getElementById('kan');el.style.display='block';
+  const list=chans.filter(c=>(!plat||ck(c)===plat)&&(!cat||c.category===cat)&&hit(c));
+  el.innerHTML=list.length?list.map(c=>`<div class="k"><div class="m"><span class="${ck(c)}">${esc(c.platform)}</span><span>${esc(c.category)}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.why)}</p>${/^https:\/\//.test(c.url)?`<a class="b" href="${esc(c.url)}" target="_blank" rel="noopener">Kanala git</a>`:''}</div>`).join(''):'<div class="e"><div><h2>Sonuç yok</h2></div></div>';}
+const tabs={fAll:'all',fNew:'new',fSave:'save',fKan:'kan'};
+for(const id in tabs)document.getElementById(id).addEventListener('click',()=>{if(tabs[id]==='kan'){view='kan'}else{view='feed';mode=tabs[id]};for(const j in tabs)document.getElementById(j).setAttribute('aria-pressed',j===id);render();feed.scrollTo({top:0})});
+let qt;document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=norm(e.target.value.trim());render();feed.scrollTo({top:0})},250)});
+fetch('creators.json?t='+Date.now()).then(r=>r.json()).then(d=>{chans=d;if(view==='kan')render()}).catch(()=>{});
+addEventListener('keydown',e=>{if(e.target.id==='q')return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();feed.scrollBy({top:(e.key==='ArrowDown'?1:-1)*feed.clientHeight,behavior:'smooth'})}});
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 fetch('videos.json?t='+Date.now()).then(r=>r.json()).then(d=>{
