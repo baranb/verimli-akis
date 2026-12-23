@@ -9,120 +9,234 @@
 <meta name="robots" content="noindex">
 <title>Öz</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" href="icon-192.png?v=2">
 <meta name="apple-mobile-web-app-title" content="Öz">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;background:#000;color:#fff;font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
-button,a.b{font:600 14px Inter,system-ui,sans-serif;border:0;border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;background:#ffffff26;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-button[aria-pressed=true]{background:#fff;color:#000}
-header{position:fixed;top:0;left:0;right:0;z-index:5;padding:6px 0 10px;padding-top:max(6px,env(safe-area-inset-top));background:linear-gradient(#000e 70%,#0000)}
-.row{display:flex;gap:6px;overflow-x:auto;padding:4px 12px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.row button{flex:none}
-.top1{display:flex;align-items:center;gap:6px;padding:0 12px}
-.srch{padding:6px 12px 2px}.srch input{width:100%;font:16px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:0;background:#ffffff1f;color:#fff}.srch input::placeholder{color:#aaa}
-#kan{height:100dvh;overflow-y:auto;padding:calc(168px + env(safe-area-inset-top)) 12px 30px;display:none}
-.k{max-width:720px;margin:0 auto 10px;background:#141414;border-radius:16px;padding:14px 16px}.k h3{margin:0 0 4px;font:700 18px 'Space Grotesk',sans-serif}.k p{margin:0 0 10px;color:#cfd2da;font-size:14px}
-header h1{font:700 22px 'Space Grotesk',sans-serif;margin:0;flex:1}
-header button{min-height:34px;font-size:13px;padding:0 12px}
-#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory}
-.c{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding:calc(168px + env(safe-area-inset-top)) 0 calc(10px + env(safe-area-inset-bottom));position:relative}
-.v{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0a0a0a}
-.v iframe{border:0;background:#111}
-.w iframe{width:100%;aspect-ratio:16/9;max-height:100%}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#000;color:#fff;font:15px/1.4 Inter,system-ui,-apple-system,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#top{position:fixed;top:0;left:0;right:0;z-index:10;padding-top:env(safe-area-inset-top);background:linear-gradient(#000b,#0000);pointer-events:none}
+#top>*{pointer-events:auto}
+.tabs{display:flex;justify-content:center;gap:18px;padding:10px 12px 4px;font-weight:700;font-size:16px}
+.tabs button{opacity:.6;padding:4px 0;position:relative;text-shadow:0 1px 4px #0008}
+.tabs button[aria-pressed=true]{opacity:1}
+.tabs button[aria-pressed=true]::after{content:"";position:absolute;left:30%;right:30%;bottom:-3px;height:3px;border-radius:2px;background:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#ffffff26;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.chips button[aria-pressed=true]{background:#fff;color:#000}
+
+#feed{position:fixed;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.c{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
+.v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+.v iframe{border:0;background:#000;display:block}
 .t iframe{height:100%;aspect-ratio:9/16;max-width:100%}
-.ph{color:#888;font-size:14px}
-.i{padding:12px 16px 4px;max-width:720px;width:100%;margin:0 auto}
-.m{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;margin-bottom:6px}
-.m span{background:#ffffff22;padding:2px 10px;border-radius:999px;font-weight:600}
-.m .top{background:#fff;color:#000}
-.m .yt{background:#c4121c}.m .ig{background:#c1357a}.m .tt{background:#0e7c86}.m .x{background:#333}
-.i h2{font:700 19px/1.2 'Space Grotesk',sans-serif;margin:0 0 4px}
-.i p{margin:0 0 8px;color:#cfd2da;font-size:14px}
-.a{display:flex;gap:8px;flex-wrap:wrap}
-.seen .i{opacity:.55}
-.e{height:100dvh;display:grid;place-items:center;text-align:center;padding:30px}
-.e h2{font:700 28px 'Space Grotesk',sans-serif;margin:0 0 8px}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.w iframe{width:100%;aspect-ratio:16/9;max-height:100%}
+.ph{color:#666;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ph i{width:34px;height:34px;border-radius:50%;border:3px solid #333;border-top-color:#fff;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cap{position:absolute;left:0;right:76px;bottom:calc(56px + env(safe-area-inset-bottom));padding:60px 14px 14px;background:linear-gradient(#0000,#000c 55%);pointer-events:none}
+.cap>*{pointer-events:auto}
+.who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-bottom:6px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.yt{background:#ff0033}.ig{background:linear-gradient(45deg,#f9a825,#e91e63 50%,#7b1fa2)}.tt{background:#111;box-shadow:inset 2px 0 #25f4ee,inset -2px 0 #fe2c55}.x{background:#222}
+.cap h2{font-size:15px;font-weight:600;margin:0 0 4px;line-height:1.35}
+.cap p{margin:0 0 6px;font-size:14px;color:#e6e6e6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cap p.open{-webkit-line-clamp:unset}
+.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:600}
+.tags span{background:#ffffff26;padding:2px 9px;border-radius:999px}
+.tags .gold{background:#ffd54a;color:#000}
+
+.side{position:absolute;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px;align-items:center;z-index:2}
+.side button,.side a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;text-decoration:none;text-shadow:0 1px 3px #000a}
+.side svg{width:34px;height:34px;filter:drop-shadow(0 1px 3px #0009)}
+.side .on svg{color:#ffd54a}
+.side .seen.on svg{color:#4ade80}
+.seenc .cap,.seenc .v{opacity:.65}
+
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-around;background:#000;border-top:1px solid #1c1c1c;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+#nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:600;color:#888;min-width:64px;padding:2px 0}
+#nav button[aria-pressed=true]{color:#fff}
+#nav svg{width:26px;height:26px}
+
+.page{position:fixed;inset:0;overflow-y:auto;background:#000;padding:calc(14px + env(safe-area-inset-top)) 14px calc(80px + env(safe-area-inset-bottom));display:none}
+.page h1{font-size:24px;font-weight:800;margin:4px 0 12px}
+.sbox{position:sticky;top:0;z-index:2;background:#000;padding-bottom:10px}
+.sbox input{width:100%;font:16px Inter,system-ui,sans-serif;padding:11px 16px 11px 40px;border-radius:12px;border:0;background:#1c1c1e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 14px center no-repeat;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.tile{aspect-ratio:9/14;border-radius:6px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-size:12px;font-weight:600;line-height:1.25;overflow:hidden}
+.tile small{opacity:.85;font-size:10px;font-weight:700}
+.tile b{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ch{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #1a1a1a}
+.ch .av{width:48px;height:48px;font-size:18px}
+.ch div{flex:1}
+.ch b{display:block;font-size:15px}
+.ch span{display:block;color:#aaa;font-size:13px;margin-top:2px}
+.ch a{flex:none;background:#fe2c55;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 14px;border-radius:8px}
+.empty{height:100dvh;display:grid;place-items:center;text-align:center;color:#aaa;padding:30px}
+.empty h2{color:#fff;margin:0 0 6px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fffe;color:#000;font-weight:600;padding:8px 16px;border-radius:999px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
-<header><div class="top1"><h1>Öz</h1><button id="fAll" aria-pressed="true">Tümü</button><button id="fNew" aria-pressed="false">Yeni</button><button id="fSave" aria-pressed="false">Kayıtlı</button><button id="fKan" aria-pressed="false">Kanallar</button></div><div class="srch"><input id="q" type="search" placeholder="Ara: konu, kanal, kelime…" autocomplete="off"></div><div class="row" id="plat"></div><div class="row" id="cats"></div></header>
-<div id="kan"></div><main id="feed"><div class="e"><div><h2>Yükleniyor…</h2></div></div></main>
+<main id="feed"><div class="empty"><div><h2>Öz</h2>Yükleniyor…</div></div></main>
+
+<header id="top">
+  <div class="tabs" id="plat"></div>
+  <div class="chips" id="cats"></div>
+</header>
+
+<section class="page" id="pSearch">
+  <div class="sbox"><input id="q" type="search" placeholder="Video, kanal, konu ara" autocomplete="off"></div>
+  <div class="chips" id="scats" style="padding:0 0 10px"></div>
+  <div class="grid" id="sres"></div>
+</section>
+<section class="page" id="pKan"><h1>Kanallar</h1><div class="chips" id="kplat" style="padding:0 0 6px"></div><div id="klist"></div></section>
+<section class="page" id="pSaved"><h1>Kaydedilenler</h1><div class="grid" id="saved"></div></section>
+
+<nav id="nav">
+  <button data-v="feed" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>Akış</button>
+  <button data-v="pSearch" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Ara</button>
+  <button data-v="pKan" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="18" cy="9" r="3"/><path d="M18 15c2.5 0 4 1.5 4 4"/></svg>Kanallar</button>
+  <button data-v="pSaved" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Kayıtlı</button>
+</nav>
+<div class="toast" id="toast"></div>
+
 <script>
 {
-const feed=document.getElementById('feed');
+const $=id=>document.getElementById(id);
+const feed=$('feed');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let st={seen:{},saved:{}};try{Object.assign(st,JSON.parse(localStorage.getItem('akis')||'{}'))}catch(e){}
 const keep=()=>{try{localStorage.setItem('akis',JSON.stringify(st))}catch(e){}};
-let vids=[],mode='all',plat='',cat='',q='',view='feed',chans=[];
+let vids=[],chans=[],plat='',cat='',q='',scat='',kplat='',view='feed',focusId=null;
 const norm=t=>String(t||'').toLocaleLowerCase('tr');
-const hit=v=>!q||norm([v.title,v.why,v.creator,v.category,v.platform,v.name].join(' ')).includes(q);
-const PL=[['','Hepsi'],['yt','YouTube'],['tt','TikTok'],['ig','Instagram'],['x','X']];
-const pk=v=>embed(v)?.k||({youtube:'yt',tiktok:'tt',instagram:'ig',x:'x'}[(v.platform||'').toLowerCase()]||'');
-const ck=c=>({YouTube:'yt',TikTok:'tt',Instagram:'ig',X:'x'}[c.platform]||'');
-function chips(){const src=view==='kan'?chans:vids,kf=view==='kan'?ck:pk;const base=src.filter(v=>!plat||kf(v)===plat);const cs=[...new Set(base.map(v=>v.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));if(cat&&!cs.includes(cat))cat='';
- document.getElementById('plat').innerHTML=PL.map(([k,n])=>`<button data-p="${k}" aria-pressed="${plat===k}">${n} ${src.filter(v=>!k||kf(v)===k).length}</button>`).join('');
- document.getElementById('cats').innerHTML=['',...cs].map(c=>`<button data-c="${esc(c)}" aria-pressed="${cat===c}">${c?esc(c)+' '+base.filter(v=>v.category===c).length:'Tüm konular'}</button>`).join('');}
-document.querySelector('header').addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-c]');if(!b)return;if('p' in b.dataset)plat=b.dataset.p;else cat=b.dataset.c;render();feed.scrollTo({top:0})});
+const PL=[['','Senin için'],['yt','YouTube'],['tt','TikTok'],['ig','Instagram'],['x','X']];
+const PN={yt:'YouTube',tt:'TikTok',ig:'Instagram',x:'X'};
 
-// Linkten oynatıcı adresini ve yönünü çıkar
 function embed(v){
   const u=v.url||'';let m;
-  if(m=u.match(/youtube\.com\/shorts\/([\w-]{6,})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0`,tall:true,k:'yt'};
-  if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0`,tall:v.type==='short',k:'yt'};
+  if(m=u.match(/youtube\.com\/shorts\/([\w-]{6,})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0&modestbranding=1`,tall:true,k:'yt'};
+  if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0&modestbranding=1`,tall:v.type==='short',k:'yt'};
   if(m=u.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))return{src:`https://www.instagram.com/${m[1]==='reels'?'reel':m[1]}/${m[2]}/embed`,tall:true,k:'ig'};
   if(m=u.match(/tiktok\.com\/.*\/video\/(\d+)/))return{src:`https://www.tiktok.com/embed/v2/${m[1]}`,tall:true,k:'tt'};
   if(m=u.match(/(?:twitter|x)\.com\/[\w]+\/status\/(\d+)/))return{src:`https://platform.twitter.com/embed/Tweet.html?id=${m[1]}&theme=dark&dnt=true`,tall:true,k:'x'};
   return null;
 }
-const day=d=>{if(!d)return'';const[y,m,g]=d.split('-').map(Number);const t=new Date(y,m-1,g),n=new Date();n.setHours(0,0,0,0);const df=Math.round((n-t)/864e5);return df===0?'Bugün':df===1?'Dün':t.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})};
+const pk=v=>embed(v)?.k||({youtube:'yt',tiktok:'tt',instagram:'ig',x:'x'}[norm(v.platform)]||'');
+const ck=c=>({YouTube:'yt',TikTok:'tt',Instagram:'ig',X:'x'}[c.platform]||'');
+const ini=s=>esc((String(s||'?').replace(/^@/,'')[0]||'?').toLocaleUpperCase('tr'));
+const day=d=>{if(!d)return'';const[y,m,g]=d.split('-').map(Number);const t=new Date(y,m-1,g),n=new Date();n.setHours(0,0,0,0);const df=Math.round((n-t)/864e5);return df===0?'Bugün':df===1?'Dün':df<7?df+' gün önce':t.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1400)};
 
-function render(){
-  chips();if(view==='kan'){renderKan();return}feed.style.display='';document.getElementById('kan').style.display='none';const list=vids.filter(v=>(!plat||pk(v)===plat)&&(!cat||v.category===cat)&&hit(v)).filter(v=>mode==='all'||(mode==='new'&&!st.seen[v.id])||(mode==='save'&&st.saved[v.id]));
-  if(!list.length){feed.innerHTML=`<div class="e"><div><h2>${mode==='save'?'Kaydedilen yok':mode==='new'?'Hepsini izledin':'Henüz video yok'}</h2><p>${mode==='all'?'Her sabah yeni videolar buraya gelir.':''}</p></div></div>`;return}
-  feed.innerHTML=list.map(v=>{const e=embed(v),ok=/^https:\/\//.test(v.url||'');return `<section class="c ${st.seen[v.id]?'seen':''}" data-id="${esc(v.id)}" data-src="${e?esc(e.src):''}">
-  <div class="v ${e&&e.tall?'t':'w'}"><span class="ph">${e?'Video yükleniyor…':'Bu video burada oynatılamıyor'}</span></div>
-  <div class="i"><div class="m"><span class="${e?e.k:''}">${esc(v.platform)}</span>${v.date?`<span>${esc(day(v.date))}</span>`:''}${v.duration?`<span>${esc(v.duration)}</span>`:''}${v.category?`<span>${esc(v.category)}</span>`:''}${v.top?'<span class="top">Günün seçimi</span>':''}</div>
-  <h2>${esc(v.title)}</h2>${v.why?`<p>${esc(v.why)}${v.creator?' · '+esc(v.creator):''}</p>`:''}
-  <div class="a">${ok?`<a class="b" href="${esc(v.url)}" target="_blank" rel="noopener">Uygulamada aç</a>`:''}<button data-a="save" aria-pressed="${!!st.saved[v.id]}">${st.saved[v.id]?'Kaydedildi':'Kaydet'}</button><button data-a="seen" aria-pressed="${!!st.seen[v.id]}">${st.seen[v.id]?'İzlendi':'İzledim'}</button></div></div>
-</section>`}).join('');
-  watch();
+const I={
+ save:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2.5h12a1 1 0 0 1 1 1V22l-7-4.5L5 22V3.5a1 1 0 0 1 1-1z"/></svg>',
+ seen:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.3-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg>',
+ open:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14z"/><path d="M5 5h6v2H7v10h10v-4h2v6H5z"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3l9 8-9 8v-5c-5 0-8.5 1.5-11 6 1-6 4-11 11-12z"/></svg>'
+};
+
+function chips(){
+  const base=vids.filter(v=>!plat||pk(v)===plat);
+  const cs=[...new Set(base.map(v=>v.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+  if(cat&&!cs.includes(cat))cat='';
+  $('plat').innerHTML=PL.map(([k,n])=>`<button data-p="${k}" aria-pressed="${plat===k}">${n}</button>`).join('');
+  $('cats').innerHTML=['',...cs].map(c=>`<button data-c="${esc(c)}" aria-pressed="${cat===c}">${c?esc(c):'Tümü'}</button>`).join('');
 }
 
-// Görünen ve yanındaki kartların oynatıcısını yükle, uzaktakileri boşalt
-let io;
-function watch(){
+function card(v){
+  const e=embed(v),k=e?e.k:pk(v),ok=/^https:\/\//.test(v.url||'');
+  return `<section class="c ${st.seen[v.id]?'seenc':''}" data-id="${esc(v.id)}" data-src="${e?esc(e.src):''}">
+  <div class="v ${e&&e.tall?'t':'w'}"><div class="ph">${e?'<i></i>':'Burada oynatılamıyor'}</div></div>
+  <div class="side">
+    <button data-a="save" class="${st.saved[v.id]?'on':''}" aria-label="Kaydet">${I.save}<span>${st.saved[v.id]?'Kayıtlı':'Kaydet'}</span></button>
+    <button data-a="seen" class="seen ${st.seen[v.id]?'on':''}" aria-label="İzlendi">${I.seen}<span>İzledim</span></button>
+    ${ok?`<a href="${esc(v.url)}" target="_blank" rel="noopener" aria-label="Uygulamada aç">${I.open}<span>Aç</span></a>`:''}
+    ${ok?`<button data-a="copy" aria-label="Linki kopyala">${I.share}<span>Paylaş</span></button>`:''}
+  </div>
+  <div class="cap">
+    <div class="who"><span class="av ${k}">${ini(v.creator||PN[k])}</span>${esc(v.creator||PN[k]||v.platform)}</div>
+    <h2>${esc(v.title)}</h2>
+    ${v.why?`<p data-a="more">${esc(v.why)}</p>`:''}
+    <div class="tags">${v.top?'<span class="gold">Günün seçimi</span>':''}${v.category?`<span>${esc(v.category)}</span>`:''}${v.date?`<span>${esc(day(v.date))}</span>`:''}${v.duration?`<span>${esc(v.duration)}</span>`:''}</div>
+  </div>
+</section>`;
+}
+
+let io,cards=[];
+function renderFeed(){
+  chips();
+  const list=vids.filter(v=>(!plat||pk(v)===plat)&&(!cat||v.category===cat));
+  if(!list.length){feed.innerHTML='<div class="empty"><div><h2>Burada video yok</h2>Başka bir sekme seç.</div></div>';return}
+  feed.innerHTML=list.map(card).join('');
+  cards=[...feed.querySelectorAll('.c')];
   io?.disconnect();
-  const cards=[...feed.querySelectorAll('.c')];
   io=new IntersectionObserver(es=>{for(const x of es){if(!x.isIntersecting)continue;const i=cards.indexOf(x.target);
     cards.forEach((c,j)=>{const box=c.querySelector('.v'),f=box.querySelector('iframe');
-      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){box.innerHTML=`<iframe src="${c.dataset.src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`}}
-      else if(f&&Math.abs(j-i)>2){box.innerHTML='<span class="ph">Video yükleniyor…</span>'}});
-    if(i>=0){const id=cards[i].dataset.id;if(!st.seen[id]){st.seen[id]=1;keep()}}
+      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f)box.innerHTML=`<iframe src="${c.dataset.src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}
+      else if(f&&Math.abs(j-i)>2)box.innerHTML='<div class="ph"><i></i></div>'});
   }},{root:feed,threshold:.6});
   cards.forEach(c=>io.observe(c));
+  if(focusId){const t=cards.find(c=>c.dataset.id===focusId);focusId=null;if(t)t.scrollIntoView()}
 }
 
-feed.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const c=b.closest('.c'),id=c.dataset.id,k=b.dataset.a==='save'?'saved':'seen';
-  if(st[k][id])delete st[k][id];else st[k][id]=1;keep();
-  b.setAttribute('aria-pressed',!!st[k][id]);b.textContent=k==='saved'?(st[k][id]?'Kaydedildi':'Kaydet'):(st[k][id]?'İzlendi':'İzledim');c.classList.toggle('seen',!!st.seen[id]);});
-function renderKan(){feed.style.display='none';const el=document.getElementById('kan');el.style.display='block';
-  const list=chans.filter(c=>(!plat||ck(c)===plat)&&(!cat||c.category===cat)&&hit(c));
-  el.innerHTML=list.length?list.map(c=>`<div class="k"><div class="m"><span class="${ck(c)}">${esc(c.platform)}</span><span>${esc(c.category)}</span></div><h3>${esc(c.name)}</h3><p>${esc(c.why)}</p>${/^https:\/\//.test(c.url)?`<a class="b" href="${esc(c.url)}" target="_blank" rel="noopener">Kanala git</a>`:''}</div>`).join(''):'<div class="e"><div><h2>Sonuç yok</h2></div></div>';}
-const tabs={fAll:'all',fNew:'new',fSave:'save',fKan:'kan'};
-for(const id in tabs)document.getElementById(id).addEventListener('click',()=>{if(tabs[id]==='kan'){view='kan'}else{view='feed';mode=tabs[id]};for(const j in tabs)document.getElementById(j).setAttribute('aria-pressed',j===id);render();feed.scrollTo({top:0})});
-let qt;document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=norm(e.target.value.trim());render();feed.scrollTo({top:0})},250)});
-fetch('creators.json?t='+Date.now()).then(r=>r.json()).then(d=>{chans=d;if(view==='kan')render()}).catch(()=>{});
-addEventListener('keydown',e=>{if(e.target.id==='q')return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();feed.scrollBy({top:(e.key==='ArrowDown'?1:-1)*feed.clientHeight,behavior:'smooth'})}});
+function tile(v){const k=pk(v);return `<button class="tile ${k}" data-go="${esc(v.id)}"><small>${esc(PN[k]||v.platform)}${v.category?' · '+esc(v.category):''}</small><b>${esc(v.title)}</b></button>`}
+function chRow(c){const k=ck(c);return `<div class="ch"><span class="av ${k}">${ini(c.name)}</span><div><b>${esc(c.name)}</b><span>${esc(c.platform)} · ${esc(c.category)}</span><span>${esc(c.why)}</span></div>${/^https:\/\//.test(c.url)?`<a href="${esc(c.url)}" target="_blank" rel="noopener">Git</a>`:''}</div>`}
+function renderSearch(){
+  const cs=[...new Set(vids.map(v=>v.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+  $('scats').innerHTML=['',...cs].map(c=>`<button data-sc="${esc(c)}" aria-pressed="${scat===c}">${c?esc(c):'Tümü'}</button>`).join('');
+  const list=vids.filter(v=>(!scat||v.category===scat)&&(!q||norm([v.title,v.why,v.creator,v.category,v.platform].join(' ')).includes(q)));
+  const ch=q?chans.filter(c=>norm([c.name,c.why,c.category].join(' ')).includes(q)).slice(0,5):[];
+  $('sres').innerHTML=(ch.length?`<div style="grid-column:1/-1">${ch.map(chRow).join('')}</div>`:'')+(list.length?list.map(tile).join(''):'<p style="grid-column:1/-1;color:#888">Sonuç yok.</p>');
+}
+function renderKan(){
+  $('kplat').innerHTML=PL.map(([k,n])=>`<button data-kp="${k}" aria-pressed="${kplat===k}">${k?n:'Hepsi'}</button>`).join('');
+  const list=chans.filter(c=>!kplat||ck(c)===kplat);
+  $('klist').innerHTML=list.map(chRow).join('')||'<p style="color:#888">Kanal yok.</p>';
+}
+function renderSaved(){const list=vids.filter(v=>st.saved[v.id]);$('saved').innerHTML=list.length?list.map(tile).join(''):'<p style="grid-column:1/-1;color:#888">Kaydettiğin videolar burada görünür.</p>'}
+
+function show(v){
+  view=v;
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  for(const p of ['pSearch','pKan','pSaved'])$(p).style.display=p===v?'block':'none';
+  $('top').style.display=v==='feed'?'':'none';
+  if(v==='feed')renderFeed();else{feed.innerHTML='';io?.disconnect()}
+  if(v==='pSearch')renderSearch();if(v==='pKan')renderKan();if(v==='pSaved')renderSaved();
+}
+
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
+$('top').addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-c]');if(!b)return;if('p' in b.dataset){plat=b.dataset.p;cat=''}else cat=b.dataset.c;renderFeed();feed.scrollTo({top:0})});
+$('pSearch').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b){scat=b.dataset.sc;renderSearch()}});
+$('pKan').addEventListener('click',e=>{const b=e.target.closest('[data-kp]');if(b){kplat=b.dataset.kp;renderKan()}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;focusId=t.dataset.go;plat='';cat='';show('feed')});
+let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=norm(e.target.value.trim());renderSearch()},200)});
+
+feed.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.c'),id=c.dataset.id,a=b.dataset.a;
+  if(a==='more'){b.classList.toggle('open');return}
+  if(a==='copy'){const v=vids.find(x=>x.id===id);try{await navigator.clipboard.writeText(v.url);toast('Link kopyalandı')}catch(err){toast('Kopyalanamadı')}return}
+  const k=a==='save'?'saved':'seen';if(st[k][id])delete st[k][id];else st[k][id]=1;keep();
+  b.classList.toggle('on',!!st[k][id]);if(a==='save'){b.querySelector('span').textContent=st.saved[id]?'Kayıtlı':'Kaydet';toast(st.saved[id]?'Kaydedildi':'Kayıttan çıkarıldı')}
+  c.classList.toggle('seenc',!!st.seen[id]);
+});
+addEventListener('keydown',e=>{if(view!=='feed'||e.target.tagName==='INPUT')return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();feed.scrollBy({top:(e.key==='ArrowDown'?1:-1)*feed.clientHeight,behavior:'smooth'})}});
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+fetch('creators.json?t='+Date.now()).then(r=>r.json()).then(d=>{chans=d;if(view==='pKan')renderKan()}).catch(()=>{});
 fetch('videos.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   vids=(Array.isArray(d)?d:d.videos||[]).map((v,i)=>({id:v.id||String(i),...v}))
-    .sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.top?1:0)-(a.top?1:0)||(a.rank||99)-(b.rank||99));
-  render();
-}).catch(()=>{feed.innerHTML='<div class="e"><div><h2>Liste yüklenemedi</h2><p>Biraz sonra yeniden dene.</p></div></div>'});
+    .sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.top?1:0)-(a.top?1:0)||(a.rank||999)-(b.rank||999));
+  show('feed');
+}).catch(()=>{feed.innerHTML='<div class="empty"><div><h2>Liste yüklenemedi</h2>Biraz sonra yeniden dene.</div></div>'});
 }
 </script>
 </body>
