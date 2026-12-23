@@ -183,7 +183,7 @@ function renderFeed(){
   feed.innerHTML=list.map(card).join('');
   cards=[...feed.querySelectorAll('.c')];
   io?.disconnect();
-  io=new IntersectionObserver(es=>{for(const x of es){if(!x.isIntersecting)continue;const i=cards.indexOf(x.target);
+  io=new IntersectionObserver(es=>{for(const x of es){if(!x.isIntersecting)continue;const i=cards.indexOf(x.target);{const id=x.target.dataset.id;clearTimeout(window.__shT);window.__shT=setTimeout(()=>{st.shown=st.shown||{};if(!st.shown[id]){st.shown[id]=Date.now();keep()}},2500)}
     cards.forEach((c,j)=>{const box=c.querySelector('.v'),f=box.querySelector('iframe');
       if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:fr}}
       else if(f&&Math.abs(j-i)>2)box.innerHTML='<div class="ph"><i></i></div>'});
@@ -237,8 +237,11 @@ addEventListener('keydown',e=>{if(view!=='feed'||e.target.tagName==='INPUT')retu
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 fetch('creators.json?t='+Date.now()).then(r=>r.json()).then(d=>{chans=d;if(view==='pKan')renderKan()}).catch(()=>{});
 fetch('videos.json?t='+Date.now()).then(r=>r.json()).then(d=>{
-  vids=(Array.isArray(d)?d:d.videos||[]).map((v,i)=>({id:v.id||String(i),...v}))
-    .sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.top?1:0)-(a.top?1:0)||(a.rank||999)-(b.rank||999));
+  // Her açılışta karıştır: hiç gösterilmemişler önce, yeni tarihliler biraz öne; daha önce görülenler sona
+  const now=Date.now(),sh=st.shown||{};
+  const score=v=>{const age=v.date?Math.max(0,(now-new Date(v.date+'T12:00').getTime())/864e5):30;
+    return Math.random()+Math.max(0,1-age/10)*0.6+(v.top?0.3:0)-(sh[v.id]?2:0)-(st.seen[v.id]?3:0)};
+  vids=(Array.isArray(d)?d:d.videos||[]).map((v,i)=>({id:v.id||String(i),...v})).map(v=>[score(v),v]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
   show('feed');
 }).catch(()=>{feed.innerHTML='<div class="empty"><div><h2>Liste yüklenemedi</h2>Biraz sonra yeniden dene.</div></div>'});
 }
