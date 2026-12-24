@@ -314,7 +314,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!
 let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=norm(e.target.value.trim());renderSearch()},200)});
 
 feed.addEventListener('click',async e=>{
-  const sh=e.target.closest('.shield');if(sh){const c=sh.closest('.c');if(c._paused){ctl(c,'play')}else{ctl(c,'pause');c._paused=true;sh.classList.add('p')}return}
+  const sh=e.target.closest('.shield');if(sh){const c=sh.closest('.c');if(c._paused){const t0=c._t||0;ctl(c,'play');if(c.dataset.k==='tt'){sh.classList.add('w');setTimeout(()=>{if(sh.classList.contains('w')&&(c._t||0)<=t0+0.05){sh.classList.remove('w');sh.classList.add('p');c._paused=true}},5000)}}else{ctl(c,'pause');c._paused=true;sh.classList.add('p')}return}
   const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.c'),id=c.dataset.id,a=b.dataset.a;
   if(a==='more'){b.classList.toggle('open');return}
   if(a==='snd'){snd=!snd;feed.querySelectorAll('[data-a="snd"]').forEach(x=>x.innerHTML=(snd?I.on:I.off)+`<span>${snd?'Ses açık':'Sessiz'}</span>`);ctl(c,snd?(c.dataset.k==='yt'?'unMute':'unMute'):'mute');if(snd)ctl(c,'play');return}
