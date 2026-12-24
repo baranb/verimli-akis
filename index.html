@@ -128,8 +128,8 @@ const PN={yt:'YouTube',tt:'TikTok',ig:'Instagram',x:'X'};
 
 function embed(v){
   const u=v.url||'';let m;
-  if(m=u.match(/youtube\.com\/shorts\/([\w-]{6,})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0&modestbranding=1`,tall:true,k:'yt'};
-  if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0&modestbranding=1`,tall:v.type==='short',k:'yt'};
+  if(m=u.match(/youtube\.com\/shorts\/([\w-]{6,})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0&modestbranding=1&enablejsapi=1&mute=1&loop=1&playlist=${m[1]}`,tall:true,k:'yt'};
+  if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0&modestbranding=1&enablejsapi=1&mute=1`,tall:v.type==='short',k:'yt'};
   if(m=u.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))return{src:`https://www.instagram.com/${m[1]==='reels'?'reel':m[1]}/${m[2]}/embed`,tall:true,k:'ig'};
   if(m=u.match(/tiktok\.com\/.*\/video\/(\d+)/))return{src:`https://www.tiktok.com/player/v1/${m[1]}?controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=0&timestamp=1&description=0&music_info=0&rel=0&native_context_menu=0&closed_caption=0`,tall:true,k:'tt'};
   if(m=u.match(/(?:twitter|x)\.com\/[\w]+\/status\/(\d+)/))return{src:`https://platform.twitter.com/embed/Tweet.html?id=${m[1]}&theme=dark&dnt=true`,tall:true,k:'x'};
@@ -142,6 +142,8 @@ const day=d=>{if(!d)return'';const[y,m,g]=d.split('-').map(Number);const t=new D
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1400)};
 
 const I={
+ on:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+ off:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
  save:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2.5h12a1 1 0 0 1 1 1V22l-7-4.5L5 22V3.5a1 1 0 0 1 1-1z"/></svg>',
  seen:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.3-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg>',
  open:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14z"/><path d="M5 5h6v2H7v10h10v-4h2v6H5z"/></svg>',
@@ -158,12 +160,13 @@ function chips(){
 
 function card(v){
   const e=embed(v),k=e?e.k:pk(v),ok=/^https:\/\//.test(v.url||'');
-  return `<section class="c ${st.seen[v.id]?'seenc':''}" data-id="${esc(v.id)}" data-src="${e?esc(e.src):''}">
+  return `<section class="c ${st.seen[v.id]?'seenc':''}" data-id="${esc(v.id)}" data-src="${e?esc(e.src):''}" data-k="${k}">
   <div class="v ${e&&e.k==='ig'?'g':e&&e.tall?'t':'w'}"><div class="ph">${e?'<i></i>':'Burada oynatılamıyor'}</div></div>
   <div class="side">
     <button data-a="save" class="${st.saved[v.id]?'on':''}" aria-label="Kaydet">${I.save}<span>${st.saved[v.id]?'Kayıtlı':'Kaydet'}</span></button>
     <button data-a="seen" class="seen ${st.seen[v.id]?'on':''}" aria-label="İzlendi">${I.seen}<span>İzledim</span></button>
     ${ok?`<a href="${esc(v.url)}" target="_blank" rel="noopener" aria-label="Uygulamada aç">${I.open}<span>Aç</span></a>`:''}
+    ${k==='yt'||k==='tt'?`<button data-a="snd" aria-label="Ses">${snd?I.on:I.off}<span>${snd?'Ses açık':'Sessiz'}</span></button>`:''}
     ${ok?`<button data-a="copy" aria-label="Linki kopyala">${I.share}<span>Paylaş</span></button>`:''}
   </div>
   <div class="cap">
@@ -175,18 +178,29 @@ function card(v){
 </section>`;
 }
 
-let io,cards=[];
+let io,cards=[],act=-1,snd=false;
+// Oynatıcı kontrolü: YouTube ve TikTok postMessage ile oynat/durdur/ses
+function ctl(c,cmd){const f=c.querySelector('iframe');if(!f||!f.contentWindow)return;const k=c.dataset.k;
+  const yt=(func)=>f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:[]}),'*');
+  const tt=(type)=>f.contentWindow.postMessage({type,'x-tiktok-player':true},'*');
+  if(k==='yt'){if(cmd==='play'){yt('playVideo');yt(snd?'unMute':'mute')}else if(cmd==='pause')yt('pauseVideo');else yt(cmd)}
+  else if(k==='tt'){if(cmd==='play'){tt('play');tt(snd?'unMute':'mute')}else if(cmd==='pause')tt('pause');else tt(cmd)}
+}
 function renderFeed(){
   chips();
   const list=vids.filter(v=>(!plat||pk(v)===plat)&&(!cat||v.category===cat));
   if(!list.length){feed.innerHTML='<div class="empty"><div><h2>Burada video yok</h2>Başka bir sekme seç.</div></div>';return}
-  feed.innerHTML=list.map(card).join('');
+  act=-1;feed.innerHTML=list.map(card).join('');
   cards=[...feed.querySelectorAll('.c')];
   io?.disconnect();
-  io=new IntersectionObserver(es=>{for(const x of es){if(!x.isIntersecting)continue;const i=cards.indexOf(x.target);{const id=x.target.dataset.id;clearTimeout(window.__shT);window.__shT=setTimeout(()=>{st.shown=st.shown||{};if(!st.shown[id]){st.shown[id]=Date.now();keep()}},2500)}
-    cards.forEach((c,j)=>{const box=c.querySelector('.v'),f=box.querySelector('iframe');
-      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:fr}}
-      else if(f&&Math.abs(j-i)>2)box.innerHTML='<div class="ph"><i></i></div>'});
+  io=new IntersectionObserver(es=>{for(const x of es){if(!x.isIntersecting)continue;const i=cards.indexOf(x.target);if(i===act)continue;
+    {const id=x.target.dataset.id;clearTimeout(window.__shT);window.__shT=setTimeout(()=>{st.shown=st.shown||{};if(!st.shown[id]){st.shown[id]=Date.now();keep()}},2500)}
+    const prev=act;act=i;
+    cards.forEach((c,j)=>{const box=c.querySelector('.v');let f=box.querySelector('iframe');
+      if(j===prev&&f){ if(c.dataset.k==='yt'||c.dataset.k==='tt')ctl(c,'pause'); else {box.innerHTML='<div class="ph"><i></i></div>';f=null} }
+      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:fr;f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(cards[act]===c)ctl(c,'play')})}}
+      else if(f&&Math.abs(j-i)>2){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}});
+    const cur=cards[i];if(cur.dataset.ready)ctl(cur,'play');
   }},{root:feed,threshold:.6});
   cards.forEach(c=>io.observe(c));
   if(focusId){const t=cards.find(c=>c.dataset.id===focusId);focusId=null;if(t)t.scrollIntoView()}
@@ -227,6 +241,7 @@ let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q
 feed.addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.c'),id=c.dataset.id,a=b.dataset.a;
   if(a==='more'){b.classList.toggle('open');return}
+  if(a==='snd'){snd=!snd;feed.querySelectorAll('[data-a="snd"]').forEach(x=>x.innerHTML=(snd?I.on:I.off)+`<span>${snd?'Ses açık':'Sessiz'}</span>`);ctl(c,snd?(c.dataset.k==='yt'?'unMute':'unMute'):'mute');if(snd)ctl(c,'play');return}
   if(a==='copy'){const v=vids.find(x=>x.id===id);try{await navigator.clipboard.writeText(v.url);toast('Link kopyalandı')}catch(err){toast('Kopyalanamadı')}return}
   const k=a==='save'?'saved':'seen';if(st[k][id])delete st[k][id];else st[k][id]=1;keep();
   b.classList.toggle('on',!!st[k][id]);if(a==='save'){b.querySelector('span').textContent=st.saved[id]?'Kayıtlı':'Kaydet';toast(st.saved[id]?'Kaydedildi':'Kayıttan çıkarıldı')}
