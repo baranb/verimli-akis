@@ -215,5 +215,26 @@
   "url": "https://x.com/danshipper",
   "category": "AI & teknoloji",
   "why": "Yeni AI ürünlerinin gerçek kullanım denemeleri."
+ },
+ {
+  "name": "@muhendisgardas",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/muhendisgardas/",
+  "category": "Genel kültür",
+  "why": "Gündelik mühendislik sorularını eğlenceli dille açıklıyor."
+ },
+ {
+  "name": "@haritalogy",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/haritalogy/",
+  "category": "Tarih & bilim",
+  "why": "Tarih ve kelime kökenlerini haritalarla kısa anlatıyor."
+ },
+ {
+  "name": "@lazerakademisi",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@lazerakademisi",
+  "category": "Üretim & kendin yap",
+  "why": "Fiber lazer kesimde teknik, pratik atölye bilgisi."
  }
 ]
