@@ -46,7 +46,7 @@ a{color:inherit}
 .ph{color:#666;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .ph i{width:34px;height:34px;border-radius:50%;border:3px solid #333;border-top-color:#fff;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.cap{position:absolute;left:0;right:76px;bottom:calc(56px + env(safe-area-inset-bottom));padding:60px 14px 14px;background:linear-gradient(#0000,#000c 55%);pointer-events:none}
+.cap{position:absolute;left:0;right:76px;bottom:calc(64px + env(safe-area-inset-bottom));padding:60px 14px 14px;background:linear-gradient(#0000,#000c 55%);pointer-events:none}
 .cap>*{pointer-events:auto}
 .who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-bottom:6px}
 .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
@@ -66,9 +66,9 @@ a{color:inherit}
 .seenc .cap,.seenc .v{opacity:.65}
 
 /* ilerleme çubuğu */
-.bar{position:absolute;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));height:22px;z-index:3;display:none;touch-action:none;cursor:pointer}
+.bar{position:absolute;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));height:24px;z-index:3;display:none;touch-action:none;cursor:pointer}
 .bar.on{display:block}
-.bar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff40}
+.bar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff59}
 .bar i{position:absolute;left:0;bottom:0;height:3px;width:0;background:#fff}
 .bar b{position:absolute;bottom:-5px;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:#fff;left:0;opacity:0;transition:opacity .15s}
 .bar.drag b,.bar:hover b{opacity:1}
