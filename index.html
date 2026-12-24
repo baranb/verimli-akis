@@ -141,7 +141,7 @@ function embed(v){
   if(m=u.match(/youtube\.com\/shorts\/([\w-]{6,})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0&modestbranding=1&enablejsapi=1&mute=1&loop=1&playlist=${m[1]}`,tall:true,k:'yt'};
   if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0&modestbranding=1&enablejsapi=1&mute=1`,tall:v.type==='short',k:'yt'};
   if(m=u.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))return{src:`https://www.instagram.com/${m[1]==='reels'?'reel':m[1]}/${m[2]}/embed`,tall:true,k:'ig'};
-  if(m=u.match(/tiktok\.com\/.*\/video\/(\d+)/))return{src:`https://www.tiktok.com/player/v1/${m[1]}?controls=1&progress_bar=0&play_button=1&volume_control=1&fullscreen_button=0&timestamp=1&description=0&music_info=0&rel=0&native_context_menu=0&closed_caption=0`,tall:true,k:'tt'};
+  if(m=u.match(/tiktok\.com\/.*\/video\/(\d+)/))return{src:`https://www.tiktok.com/player/v1/${m[1]}?controls=1&progress_bar=0&play_button=1&volume_control=1&fullscreen_button=0&timestamp=1&description=0&music_info=0&rel=0&loop=1&native_context_menu=0&closed_caption=0`,tall:true,k:'tt'};
   if(m=u.match(/(?:twitter|x)\.com\/[\w]+\/status\/(\d+)/))return{src:`https://platform.twitter.com/embed/Tweet.html?id=${m[1]}&theme=dark&dnt=true`,tall:true,k:'x'};
   return null;
 }
@@ -227,7 +227,7 @@ function renderFeed(){
     {const id=x.target.dataset.id;clearTimeout(window.__shT);window.__shT=setTimeout(()=>{st.shown=st.shown||{};if(!st.shown[id]){st.shown[id]=Date.now();keep()}},2500)}
     const prev=act;act=i;
     cards.forEach((c,j)=>{const box=c.querySelector('.v');let f=box.querySelector('iframe');
-      if(j===prev&&f){ ctl(c,'pause');box.innerHTML='<div class="ph"><i></i></div>';f=null;delete c.dataset.ready }
+      if(j===prev&&f){ if(c.dataset.k!=='tt')ctl(c,'pause');box.innerHTML='<div class="ph"><i></i></div>';f=null;delete c.dataset.ready }
       const isTT=c.dataset.k==='tt'||c.dataset.k==='yt';if(isTT&&j!==i){if(f&&j!==prev){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}return}
       if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:fr;f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c)ctl(c,'play')},t))})}}
       else if(f&&Math.abs(j-i)>2){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}});
