@@ -45,6 +45,8 @@ a{color:inherit}
 .v iframe{border:0;background:#000;display:block}
 .t iframe{height:100%;aspect-ratio:9/16;max-width:100%}
 .w iframe{width:100%;aspect-ratio:16/9;max-height:100%}
+.tk .clip{position:relative;height:100%;aspect-ratio:7.65/16;max-width:100%;overflow:hidden;background:#000}
+.tk .clip iframe{position:absolute;left:0;top:0;height:100%;width:117.7%}
 .g .clip{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;overflow:hidden;background:#000}
 .g .clip iframe{position:absolute;left:50%;top:-54px;width:142.3%;height:calc(100% + 54px + 320px);transform:translateX(-50%)}
 .ph{color:var(--mut);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -58,7 +60,7 @@ a{color:inherit}
 .shield.p::before{content:"";position:absolute;width:0;height:0;border-left:24px solid #041322;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:8px;z-index:1}
 
 /* açıklama */
-.cap{position:absolute;z-index:2;left:0;right:78px;bottom:calc(84px + env(safe-area-inset-bottom));padding:70px 16px 10px;background:linear-gradient(#060d1800,#060d18d9 60%);pointer-events:none}
+.cap{position:absolute;z-index:2;left:0;right:78px;bottom:calc(84px + env(safe-area-inset-bottom));padding:70px 16px 10px;pointer-events:none;text-shadow:0 1px 3px #000c,0 0 12px #0009}
 .cap>*{pointer-events:auto}
 .who{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;margin-bottom:8px}
 .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;color:#fff;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #4ef0af}
@@ -195,7 +197,7 @@ function chips(){
 function card(v){
   const e=embed(v),k=e?e.k:pk(v),ok=/^https:\/\//.test(v.url||'');
   return `<section class="c ${st.seen[v.id]?'seenc':''}" data-id="${esc(v.id)}" data-src="${e?esc(e.src):''}" data-k="${k}">
-  <div class="v ${e&&e.k==='ig'?'g':e&&e.tall?'t':'w'}"><div class="ph">${e?'<i></i>':'Burada oynatılamıyor'}</div></div>
+  <div class="v ${e&&e.k==='ig'?'g':e&&e.k==='tt'?'tk':e&&e.tall?'t':'w'}"><div class="ph">${e?'<i></i>':'Burada oynatılamıyor'}</div></div>
   <div class="side">
     <button data-a="save" class="${st.saved[v.id]?'on':''}" aria-label="Kaydet">${I.save}<span>${st.saved[v.id]?'Kayıtlı':'Kaydet'}</span></button>
     <button data-a="seen" class="seen ${st.seen[v.id]?'on':''}" aria-label="İzlendi">${I.seen}<span>İzledim</span></button>
@@ -265,7 +267,7 @@ function activate(i){if(i===act||!cards[i])return;
     cards.forEach((c,j)=>{const box=c.querySelector('.v');let f=box.querySelector('iframe');
       if(j===prev&&f){ if(c.dataset.k!=='tt')ctl(c,'pause');box.innerHTML='<div class="ph"><i></i></div>';f=null;delete c.dataset.ready }
       const isTT=c.dataset.k==='tt'||c.dataset.k==='yt';if(isTT&&j!==i){if(f&&j!==prev){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}return}
-      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:fr+(isTT?'<div class="shield"></div>':'');f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c&&!c._paused)ctl(c,'play')},t))})}}
+      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:box.classList.contains('tk')?`<div class="clip">${fr}</div><div class="shield"></div>`:fr+(isTT?'<div class="shield"></div>':'');f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c&&!c._paused)ctl(c,'play')},t))})}}
       else if(f&&Math.abs(j-i)>2){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}});
     const cur=cards[i];[0,700,1600,3000,5000].forEach(t=>setTimeout(()=>{if(cards[act]===cur&&!cur._paused)ctl(cur,'play')},t));
 }
