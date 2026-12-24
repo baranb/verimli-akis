@@ -240,15 +240,27 @@ function ctl(c,cmd){const f=c.querySelector('iframe');if(!f||!f.contentWindow)re
   if(k==='yt'){if(cmd==='play'){yt('playVideo');yt(snd?'unMute':'mute')}else if(cmd==='pause')yt('pauseVideo');else yt(cmd)}
   else if(k==='tt'){if(cmd==='play'){tt('play');tt(snd?'unMute':'mute')}else if(cmd==='pause')tt('pause');else tt(cmd)}
 }
+// Sanal akış: oyunlardaki gibi sadece bulunduğun videonun çevresi (±3 kart) çizilir, gerisi hafızada tutulmaz
+let list=[],H=0,scT;const W=3;
 function renderFeed(){
   chips();
-  const list=vids.filter(v=>(!plat||pk(v)===plat)&&(!cat||v.category===cat));
+  list=vids.filter(v=>(!plat||pk(v)===plat)&&(!cat||v.category===cat));
+  act=-1;cards=[];
   if(!list.length){feed.innerHTML='<div class="empty"><div><h2>Burada video yok</h2>Başka bir sekme seç.</div></div>';return}
-  act=-1;feed.innerHTML=list.map(card).join('');
-  cards=[...feed.querySelectorAll('.c')];
-  io?.disconnect();
-  io=new IntersectionObserver(es=>{for(const x of es){if(!x.isIntersecting)continue;const i=cards.indexOf(x.target);if(i===act)continue;
-    {const id=x.target.dataset.id;clearTimeout(window.__shT);window.__shT=setTimeout(()=>{st.shown=st.shown||{};if(!st.shown[id]){st.shown[id]=Date.now();keep()}},2500)}
+  H=feed.clientHeight;
+  feed.innerHTML=`<div id="track" style="position:relative;height:${list.length*H}px"></div>`;
+  let start=0,sk=0;
+  if(focusId){const i=list.findIndex(v=>v.id===focusId);if(i>=0){start=i;sk=focusSeek}focusId=null;focusSeek=0}
+  windowAt(start);if(sk&&cards[start])cards[start]._seek=sk;
+  feed.scrollTop=start*H;activate(start);
+}
+function place(el,j){el.style.cssText=`position:absolute;left:0;right:0;top:${j*H}px;height:${H}px`}
+function windowAt(i){const tr=$('track');if(!tr)return;
+  for(let j=Math.max(0,i-W);j<=Math.min(list.length-1,i+W);j++){if(!cards[j]){const t=document.createElement('div');t.innerHTML=card(list[j]);const el=t.firstElementChild;place(el,j);tr.appendChild(el);cards[j]=el}}
+  cards.forEach((el,j)=>{if(el&&Math.abs(j-i)>W){el.remove();delete cards[j]}});
+}
+function activate(i){if(i===act||!cards[i])return;
+    {const id=cards[i].dataset.id;clearTimeout(window.__shT);window.__shT=setTimeout(()=>{st.shown=st.shown||{};if(!st.shown[id]){st.shown[id]=Date.now();keep()}},2500)}
     const prev=act;act=i;
     cards.forEach((c,j)=>{const box=c.querySelector('.v');let f=box.querySelector('iframe');
       if(j===prev&&f){ if(c.dataset.k!=='tt')ctl(c,'pause');box.innerHTML='<div class="ph"><i></i></div>';f=null;delete c.dataset.ready }
@@ -256,10 +268,10 @@ function renderFeed(){
       if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:fr+(isTT?'<div class="shield"></div>':'');f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c&&!c._paused)ctl(c,'play')},t))})}}
       else if(f&&Math.abs(j-i)>2){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}});
     const cur=cards[i];[0,700,1600,3000,5000].forEach(t=>setTimeout(()=>{if(cards[act]===cur&&!cur._paused)ctl(cur,'play')},t));
-  }},{root:feed,threshold:.6});
-  cards.forEach(c=>io.observe(c));
-  if(focusId){const t=cards.find(c=>c.dataset.id===focusId);focusId=null;if(t){if(focusSeek){t._seek=focusSeek;focusSeek=0}t.scrollIntoView()}}
 }
+feed.addEventListener('scroll',()=>{if(view!=='feed'||!H)return;const i=Math.round(feed.scrollTop/H);windowAt(i);clearTimeout(scT);scT=setTimeout(()=>activate(Math.round(feed.scrollTop/H)),110)},{passive:true});
+addEventListener('resize',()=>{if(view!=='feed'||!list.length)return;const i=Math.max(0,act);H=feed.clientHeight;const tr=$('track');if(!tr)return;tr.style.height=list.length*H+'px';cards.forEach((el,j)=>el&&place(el,j));feed.scrollTop=i*H});
+
 
 const CC={'İş & girişim':['#f59e0b','#ef4444'],'AI & teknoloji':['#8b5cf6','#3b82f6'],'Tarih & bilim':['#14b8a6','#0ea5e9'],'Üretim & kendin yap':['#f97316','#e11d48'],'Kripto & finans':['#22c55e','#0f766e'],'İçerik üretimi':['#ec4899','#8b5cf6'],'Genel kültür':['#06b6d4','#6366f1']};
 function tile(v){const k=pk(v),g=CC[v.category]||['#4ef0af','#1593eb'];return `<button class="tile" style="background:linear-gradient(150deg,${g[0]},${g[1]})" data-go="${esc(v.id)}"><small>${esc(PN[k]||v.platform)}${v.category?' · '+esc(v.category):''}</small><b>${esc(v.title)}</b></button>`}
@@ -283,7 +295,7 @@ function show(v){
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   for(const p of ['pSearch','pKan','pSaved'])$(p).style.display=p===v?'block':'none';
   $('top').style.display=v==='feed'?'':'none';
-  if(v==='feed')renderFeed();else{feed.innerHTML='';io?.disconnect()}
+  if(v==='feed')renderFeed();else{feed.innerHTML='';cards=[];act=-1}
   if(v==='pSearch')renderSearch();if(v==='pKan')renderKan();if(v==='pSaved')renderSaved();
 }
 
