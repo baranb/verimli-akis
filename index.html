@@ -201,8 +201,9 @@ function renderFeed(){
     {const id=x.target.dataset.id;clearTimeout(window.__shT);window.__shT=setTimeout(()=>{st.shown=st.shown||{};if(!st.shown[id]){st.shown[id]=Date.now();keep()}},2500)}
     const prev=act;act=i;
     cards.forEach((c,j)=>{const box=c.querySelector('.v');let f=box.querySelector('iframe');
-      if(j===prev&&f){ if(c.dataset.k==='yt'||c.dataset.k==='tt')ctl(c,'pause'); else {box.innerHTML='<div class="ph"><i></i></div>';f=null} }
-      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:fr;f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c)ctl(c,'play')},t))})}}
+      if(j===prev&&f){ if(c.dataset.k==='yt')ctl(c,'pause'); else {box.innerHTML='<div class="ph"><i></i></div>';f=null;delete c.dataset.ready} }
+      const isTT=c.dataset.k==='tt';if(isTT&&j!==i){if(f&&j!==prev){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}return}
+      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:fr;f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c)ctl(c,'play')},t))})}}
       else if(f&&Math.abs(j-i)>2){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}});
     const cur=cards[i];[0,700,1600,3000,5000].forEach(t=>setTimeout(()=>{if(cards[act]===cur)ctl(cur,'play')},t));
   }},{root:feed,threshold:.6});
