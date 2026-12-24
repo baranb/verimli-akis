@@ -241,8 +241,11 @@ feed.addEventListener('pointerdown',e=>{const b=e.target.closest('.bar');if(!b)r
 function ctl(c,cmd){const f=c.querySelector('iframe');if(!f||!f.contentWindow)return;const k=c.dataset.k;if(cmd==='play'){c._paused=false;c.querySelector('.shield')?.classList.remove('p')}
   const yt=(func)=>f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:[]}),'*');
   const tt=(type)=>f.contentWindow.postMessage({type,'x-tiktok-player':true},'*');
-  if(k==='yt'){if(cmd==='play'){yt('playVideo');yt(snd?'unMute':'mute')}else if(cmd==='pause')yt('pauseVideo');else yt(cmd)}
-  else if(k==='tt'){if(cmd==='play'){tt('play');tt(snd?'unMute':'mute')}else if(cmd==='pause')tt('pause');else tt(cmd)}
+  const send=k==='yt'?yt:tt;const P=k==='yt'?'playVideo':'play',Pa=k==='yt'?'pauseVideo':'pause';
+  if(cmd==='play'){send('mute');send(P);
+    // telefon sesli başlatmayı engelleyebilir: önce sessiz başlat, ses açıksa sonra aç; video takılırsa sessize geri dön
+    if(snd){clearTimeout(c._ut);c._ut=setTimeout(()=>{if(cards[act]!==c||c._paused)return;const t0=c._t||0;send('unMute');setTimeout(()=>{if(cards[act]===c&&!c._paused&&(c._t||0)<=t0+0.2){send('mute');send(P)}},1500)},900)}}
+  else if(cmd==='pause')send(Pa);else send(cmd)
 }
 // Sanal akış: oyunlardaki gibi sadece bulunduğun videonun çevresi (±3 kart) çizilir, gerisi hafızada tutulmaz
 let list=[],H=0,scT;const W=3;
@@ -269,7 +272,7 @@ function activate(i){if(i===act||!cards[i])return;
     cards.forEach((c,j)=>{const box=c.querySelector('.v');let f=box.querySelector('iframe');
       if(j===prev&&f){ if(c.dataset.k!=='tt')ctl(c,'pause');box.innerHTML='<div class="ph"><i></i></div>';f=null;delete c.dataset.ready }
       const isTT=c.dataset.k==='tt'||c.dataset.k==='yt';if(isTT&&j!==i){if(f&&j!==prev){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}return}
-      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:box.classList.contains('tk')?`<div class="clip">${fr}</div><div class="shield w"></div>`:fr+(isTT?'<div class="shield"></div>':'');f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='tt'){setTimeout(()=>{if(c.querySelector('.shield.w')&&cards[act]===c)ctl(c,'play')},3500);setTimeout(()=>{c.querySelector('.shield.w')?.classList.remove('w')},8000)}if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c&&!c._paused)ctl(c,'play')},t))})}}
+      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:box.classList.contains('tk')?`<div class="clip">${fr}</div><div class="shield w"></div>`:fr+(isTT?'<div class="shield"></div>':'');f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='tt'){setTimeout(()=>{if(c.querySelector('.shield.w')&&cards[act]===c)ctl(c,'play')},3500);setTimeout(()=>{const sw=c.querySelector('.shield.w');if(sw){sw.classList.remove('w');sw.classList.add('p');c._paused=true}},6000)}if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c&&!c._paused)ctl(c,'play')},t))})}}
       else if(f&&Math.abs(j-i)>2){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}});
     const cur=cards[i];[0,700,1600,3000,5000].forEach(t=>setTimeout(()=>{if(cards[act]===cur&&!cur._paused)ctl(cur,'play')},t));
 }
