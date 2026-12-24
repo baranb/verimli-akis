@@ -65,6 +65,10 @@ a{color:inherit}
 .side .seen.on svg{color:#4ade80}
 .seenc .cap,.seenc .v{opacity:.65}
 
+/* videoya dokunma katmanı: kaydırma akışa gider, dokununca oynat/durdur; TikTok/YouTube'un durdurma ekranını gizler */
+.shield{position:absolute;inset:0;bottom:calc(56px + env(safe-area-inset-bottom));z-index:1;display:grid;place-items:center}
+.shield.p{background:#000}
+.shield.p::after{content:"";width:0;height:0;border-left:46px solid #fffd;border-top:28px solid transparent;border-bottom:28px solid transparent;margin-left:10px;filter:drop-shadow(0 2px 6px #0008)}
 /* ilerleme çubuğu */
 .bar{position:absolute;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));height:24px;z-index:3;display:none;touch-action:none;cursor:pointer}
 .bar.on{display:block}
@@ -210,7 +214,7 @@ feed.addEventListener('pointerdown',e=>{const b=e.target.closest('.bar');if(!b)r
   let p=at(e);const mv=ev=>{p=at(ev)};const up=()=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up);b.classList.remove('drag');seek(c,p*c._du)};
   b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)});
 // Oynatıcı kontrolü: YouTube ve TikTok postMessage ile oynat/durdur/ses
-function ctl(c,cmd){const f=c.querySelector('iframe');if(!f||!f.contentWindow)return;const k=c.dataset.k;
+function ctl(c,cmd){const f=c.querySelector('iframe');if(!f||!f.contentWindow)return;const k=c.dataset.k;if(cmd==='play'){c._paused=false;c.querySelector('.shield')?.classList.remove('p')}
   const yt=(func)=>f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:[]}),'*');
   const tt=(type)=>f.contentWindow.postMessage({type,'x-tiktok-player':true},'*');
   if(k==='yt'){if(cmd==='play'){yt('playVideo');yt(snd?'unMute':'mute')}else if(cmd==='pause')yt('pauseVideo');else yt(cmd)}
@@ -229,7 +233,7 @@ function renderFeed(){
     cards.forEach((c,j)=>{const box=c.querySelector('.v');let f=box.querySelector('iframe');
       if(j===prev&&f){ if(c.dataset.k!=='tt')ctl(c,'pause');box.innerHTML='<div class="ph"><i></i></div>';f=null;delete c.dataset.ready }
       const isTT=c.dataset.k==='tt'||c.dataset.k==='yt';if(isTT&&j!==i){if(f&&j!==prev){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}return}
-      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:fr;f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c)ctl(c,'play')},t))})}}
+      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:fr+(isTT?'<div class="shield"></div>':'');f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c)ctl(c,'play')},t))})}}
       else if(f&&Math.abs(j-i)>2){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}});
     const cur=cards[i];[0,700,1600,3000,5000].forEach(t=>setTimeout(()=>{if(cards[act]===cur)ctl(cur,'play')},t));
   }},{root:feed,threshold:.6});
@@ -270,6 +274,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!
 let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=norm(e.target.value.trim());renderSearch()},200)});
 
 feed.addEventListener('click',async e=>{
+  const sh=e.target.closest('.shield');if(sh){const c=sh.closest('.c');if(c._paused){ctl(c,'play')}else{ctl(c,'pause');c._paused=true;sh.classList.add('p')}return}
   const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.c'),id=c.dataset.id,a=b.dataset.a;
   if(a==='more'){b.classList.toggle('open');return}
   if(a==='snd'){snd=!snd;feed.querySelectorAll('[data-a="snd"]').forEach(x=>x.innerHTML=(snd?I.on:I.off)+`<span>${snd?'Ses açık':'Sessiz'}</span>`);ctl(c,snd?(c.dataset.k==='yt'?'unMute':'unMute'):'mute');if(snd)ctl(c,'play');return}
