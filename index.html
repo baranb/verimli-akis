@@ -225,7 +225,7 @@ addEventListener('message',e=>{let d=e.data;if(typeof d==='string'){try{d=JSON.p
   let t=null,du=null;
   if(d.event==='infoDelivery'&&d.info){if(typeof d.info.currentTime==='number')t=d.info.currentTime;if(typeof d.info.duration==='number')du=d.info.duration}
   if(d['x-tiktok-player']&&d.type==='onCurrentTime'&&d.value){t=d.value.currentTime;du=d.value.duration}
-  if(t!==null){if(du)c._du=du;c._t=t;drawBar(c);savePos(c);if(t>0.05){const sw=c.querySelector('.shield.w');if(sw)sw.classList.remove('w')}}
+  if(t!==null){if(du)c._du=du;c._t=t;drawBar(c);savePos(c);if(t>(c._wT||0)+0.05&&cards[act]===c){const sw=c.querySelector('.shield.w');if(sw)sw.classList.remove('w')}}
   const ready=(d['x-tiktok-player']&&d.type==='onPlayerReady')||d.event==='onReady'||(d.event==='initialDelivery');if(!ready||c.dataset.ready==='2')return;
   c.dataset.ready='2';if(cards[act]===c){ctl(c,'play');if(c._seek){const s0=c._seek;c._seek=0;setTimeout(()=>seek(c,s0),400)}}else ctl(c,'pause')});
 function drawBar(c){const b=c.querySelector('.bar');if(!b||!c._du)return;b.classList.add('on');if(b.classList.contains('drag'))return;const p=Math.min(100,c._t/c._du*100);b.querySelector('i').style.width=p+'%';b.querySelector('b').style.left=p+'%'}
@@ -251,7 +251,7 @@ function ctl(c,cmd){const f=c.querySelector('iframe');if(!f||!f.contentWindow)re
 let list=[],H=0,scT;const W=3;
 function renderFeed(){
   chips();
-  list=vids.filter(v=>(!plat||pk(v)===plat)&&(!cat||v.category===cat));
+  list=vids.filter(v=>(!plat||pk(v)===plat)&&(!cat||v.category===cat)&&(!st.seen[v.id]||v.id===focusId));
   act=-1;cards=[];
   if(!list.length){feed.innerHTML='<div class="empty"><div><h2>Burada video yok</h2>Başka bir sekme seç.</div></div>';return}
   H=feed.clientHeight;
@@ -271,10 +271,11 @@ function activate(i){if(i===act||!cards[i])return;
     const prev=act;act=i;
     cards.forEach((c,j)=>{const box=c.querySelector('.v');let f=box.querySelector('iframe');
       if(j===prev&&f){ if(c.dataset.k!=='tt')ctl(c,'pause');box.innerHTML='<div class="ph"><i></i></div>';f=null;delete c.dataset.ready }
-      const isTT=c.dataset.k==='tt'||c.dataset.k==='yt';if(isTT&&j!==i){if(f&&j!==prev){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}return}
-      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:box.classList.contains('tk')?`<div class="clip">${fr}</div><div class="shield w"></div>`:fr+(isTT?'<div class="shield"></div>':'');f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='tt'){setTimeout(()=>{if(c.querySelector('.shield.w')&&cards[act]===c)ctl(c,'play')},3500);setTimeout(()=>{const sw=c.querySelector('.shield.w');if(sw){sw.classList.remove('w');sw.classList.add('p');c._paused=true}},6000)}if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c&&!c._paused)ctl(c,'play')},t))})}}
+      const isTT=c.dataset.k==='tt'||c.dataset.k==='yt';if(isTT&&j!==i&&j!==i+1){if(f&&j!==prev){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}return}
+      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:box.classList.contains('tk')?`<div class="clip">${fr}</div><div class="shield w"></div>`:fr+(isTT?'<div class="shield"></div>':'');f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='tt'){setTimeout(()=>{if(c.querySelector('.shield.w')&&cards[act]===c)ctl(c,'play')},3500);setTimeout(()=>{const sw=c.querySelector('.shield.w');if(sw&&cards[act]===c){sw.classList.remove('w');sw.classList.add('p');c._paused=true}},6000)}if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c&&!c._paused)ctl(c,'play')},t))})}}
       else if(f&&Math.abs(j-i)>2){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}});
-    const cur=cards[i];[0,700,1600,3000,5000].forEach(t=>setTimeout(()=>{if(cards[act]===cur&&!cur._paused)ctl(cur,'play')},t));
+    const cur=cards[i];cur._paused=false;cur.querySelector('.shield')?.classList.remove('p');if(cur.dataset.k==='tt'){const sw=cur.querySelector('.shield');if(sw&&!cur._paused){cur._wT=cur._t||0;sw.classList.add('w');setTimeout(()=>{if(sw.classList.contains('w')&&cards[act]===cur){sw.classList.remove('w');sw.classList.add('p');cur._paused=true}},6000)}}
+    [0,700,1600,3000,5000].forEach(t=>setTimeout(()=>{if(cards[act]===cur&&!cur._paused)ctl(cur,'play')},t));
 }
 feed.addEventListener('scroll',()=>{if(view!=='feed'||!H)return;const i=Math.round(feed.scrollTop/H);windowAt(i);clearTimeout(scT);scT=setTimeout(()=>activate(Math.round(feed.scrollTop/H)),110)},{passive:true});
 addEventListener('resize',()=>{if(view!=='feed'||!list.length)return;const i=Math.max(0,act);H=feed.clientHeight;const tr=$('track');if(!tr)return;tr.style.height=list.length*H+'px';cards.forEach((el,j)=>el&&place(el,j));feed.scrollTop=i*H});
@@ -336,6 +337,8 @@ fetch('videos.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   const recent=st.order&&now-st.order.ts<3*36e5;
   if(recent){const pos=new Map(st.order.ids.map((id,i)=>[id,i]));const known=all.filter(v=>pos.has(v.id)).sort((a,b)=>pos.get(a.id)-pos.get(b.id));const fresh=all.filter(v=>!pos.has(v.id)).map(v=>[score(v),v]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);vids=[...known,...fresh]}
   else vids=all.map(v=>[score(v),v]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+  {const shown=st.shown||{},t0=now;const isOld=v=>shown[v.id]&&shown[v.id]<t0;const pv=(st.pos&&now-st.pos.ts<3*36e5)?st.pos.id:null;
+   const head=pv?vids.filter(v=>v.id===pv):[];vids=[...head,...vids.filter(v=>v.id!==pv&&!isOld(v)),...vids.filter(v=>v.id!==pv&&isOld(v))]}
   st.order={ids:vids.map(v=>v.id),ts:recent?st.order.ts:now};keep();
   // kaldığın yerden devam (3 saat içinde)
   if(st.pos&&now-st.pos.ts<3*36e5&&vids.some(v=>v.id===st.pos.id)){focusId=st.pos.id;focusSeek=st.pos.t>3?st.pos.t-1:0}
