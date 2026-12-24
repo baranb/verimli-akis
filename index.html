@@ -46,7 +46,7 @@ a{color:inherit}
 .t iframe{height:100%;aspect-ratio:9/16;max-width:100%}
 .w iframe{width:100%;aspect-ratio:16/9;max-height:100%}
 .tk .clip{position:relative;height:100%;aspect-ratio:7.65/16;max-width:100%;overflow:hidden;background:#000}
-.tk .clip iframe{position:absolute;left:0;top:-56px;height:calc(100% + 112px);width:calc(117.7% + 63px)}
+.tk .clip iframe{position:absolute;left:0;top:0;height:100%;width:117.7%}
 .g .clip{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;overflow:hidden;background:#000}
 .g .clip iframe{position:absolute;left:50%;top:-54px;width:142.3%;height:calc(100% + 54px + 320px);transform:translateX(-50%)}
 .ph{color:var(--mut);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -56,6 +56,8 @@ a{color:inherit}
 /* dokunma katmanı + durdurma ekranı */
 .shield{position:absolute;inset:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:1;display:grid;place-items:center}
 .shield.p{background:#060d18f0}
+.shield.w{background:#000}
+.shield.w::after{content:"";width:38px;height:38px;border-radius:50%;border:3px solid #ffffff1a;border-top-color:var(--a1);animation:sp .9s linear infinite}
 .shield.p::after{content:"";width:76px;height:76px;border-radius:50%;background:var(--acc) ;box-shadow:0 0 40px #4ef0af55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'%3E%3Ccircle cx='38' cy='38' r='38'/%3E%3C/svg%3E");}
 .shield.p::before{content:"";position:absolute;width:0;height:0;border-left:24px solid #041322;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:8px;z-index:1}
 
@@ -223,7 +225,7 @@ addEventListener('message',e=>{let d=e.data;if(typeof d==='string'){try{d=JSON.p
   let t=null,du=null;
   if(d.event==='infoDelivery'&&d.info){if(typeof d.info.currentTime==='number')t=d.info.currentTime;if(typeof d.info.duration==='number')du=d.info.duration}
   if(d['x-tiktok-player']&&d.type==='onCurrentTime'&&d.value){t=d.value.currentTime;du=d.value.duration}
-  if(t!==null){if(du)c._du=du;c._t=t;drawBar(c);savePos(c)}
+  if(t!==null){if(du)c._du=du;c._t=t;drawBar(c);savePos(c);if(t>0.05){const sw=c.querySelector('.shield.w');if(sw)sw.classList.remove('w')}}
   const ready=(d['x-tiktok-player']&&d.type==='onPlayerReady')||d.event==='onReady'||(d.event==='initialDelivery');if(!ready||c.dataset.ready==='2')return;
   c.dataset.ready='2';if(cards[act]===c){ctl(c,'play');if(c._seek){const s0=c._seek;c._seek=0;setTimeout(()=>seek(c,s0),400)}}else ctl(c,'pause')});
 function drawBar(c){const b=c.querySelector('.bar');if(!b||!c._du)return;b.classList.add('on');if(b.classList.contains('drag'))return;const p=Math.min(100,c._t/c._du*100);b.querySelector('i').style.width=p+'%';b.querySelector('b').style.left=p+'%'}
@@ -267,7 +269,7 @@ function activate(i){if(i===act||!cards[i])return;
     cards.forEach((c,j)=>{const box=c.querySelector('.v');let f=box.querySelector('iframe');
       if(j===prev&&f){ if(c.dataset.k!=='tt')ctl(c,'pause');box.innerHTML='<div class="ph"><i></i></div>';f=null;delete c.dataset.ready }
       const isTT=c.dataset.k==='tt'||c.dataset.k==='yt';if(isTT&&j!==i){if(f&&j!==prev){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}return}
-      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:box.classList.contains('tk')?`<div class="clip">${fr}</div><div class="shield"></div>`:fr+(isTT?'<div class="shield"></div>':'');f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c&&!c._paused)ctl(c,'play')},t))})}}
+      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:box.classList.contains('tk')?`<div class="clip">${fr}</div><div class="shield w"></div>`:fr+(isTT?'<div class="shield"></div>':'');f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='tt'){setTimeout(()=>{if(c.querySelector('.shield.w')&&cards[act]===c)ctl(c,'play')},3500);setTimeout(()=>{c.querySelector('.shield.w')?.classList.remove('w')},8000)}if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c&&!c._paused)ctl(c,'play')},t))})}}
       else if(f&&Math.abs(j-i)>2){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}});
     const cur=cards[i];[0,700,1600,3000,5000].forEach(t=>setTimeout(()=>{if(cards[act]===cur&&!cur._paused)ctl(cur,'play')},t));
 }
