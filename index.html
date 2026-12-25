@@ -125,8 +125,36 @@ a{color:inherit}
 .empty h2{color:var(--ink);margin:0 0 6px}
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--acc);color:#041322;font-weight:800;padding:9px 18px;border-radius:999px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
-</style>
 
+.pf{max-width:560px;margin:0 auto}
+.pf .hd{display:flex;align-items:center;gap:14px;margin:4px 2px 12px}
+.pf .big{width:74px;height:74px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:30px;font-weight:800;color:#041322;flex:none}
+.pf .hd b{display:block;font-size:20px}.pf .hd small{color:var(--mut)}
+.pf .bio{color:#d6e2ee;margin:0 2px 12px;white-space:pre-wrap}
+.pf .st{display:flex;gap:18px;margin:0 2px 14px;color:var(--mut);font-size:13px}.pf .st b{color:var(--ink);font-size:16px;margin-right:4px}
+.row2{display:flex;gap:8px;margin-bottom:16px}
+.btn{flex:1;padding:12px 14px;border-radius:14px;font-weight:800;background:#0d1a2b;border:1px solid var(--line);text-align:center}
+.btn.pri{background:var(--acc);color:#041322;border:0}
+.fm{display:flex;flex-direction:column;gap:10px;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px}
+.fm h3{margin:0 0 2px;font-size:18px}.fm p{margin:0;color:var(--mut);font-size:13px}
+.fm input,.fm textarea,.fm select{width:100%;box-sizing:border-box;font:16px "Plus Jakarta Sans",Inter,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0b1626;color:var(--ink)}
+.fm textarea{min-height:70px;resize:vertical}
+.fm input:focus,.fm textarea:focus,.fm select:focus{outline:none;border-color:#4ef0af80}
+.seg{display:flex;background:#0b1626;border-radius:12px;padding:3px;border:1px solid var(--line)}
+.seg button{flex:1;padding:9px;border-radius:10px;font-weight:700;color:var(--mut)}.seg button[aria-pressed=true]{background:#4ef0af26;color:var(--a1)}
+.err{color:#ff8a8a!important}.lnk{color:var(--a1);font-weight:700}
+.mine{display:flex;flex-direction:column;gap:8px}
+.mi{display:flex;gap:10px;align-items:center;background:#0d1a2b;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.mi div{flex:1;min-width:0}.mi b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mi small{color:var(--mut);font-size:12px}
+.badge{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;flex:none}
+.badge.pending{background:#f59e0b26;color:#fbbf24}.badge.approved{background:#4ef0af26;color:var(--a1)}.badge.rejected{background:#ef444426;color:#ff8a8a}
+.mi button{color:var(--mut);font-size:20px;padding:0 4px}
+.v.fv video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.av.f{background:var(--acc);color:#041322}
+.ph.up{display:grid;place-items:center;color:var(--mut)}
+#nav button{min-width:0}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <main id="feed"><div class="empty"><div><h2>Öz</h2>Yükleniyor…</div></div></main>
@@ -142,6 +170,7 @@ a{color:inherit}
   <div class="grid" id="sres"></div>
 </section>
 <section class="page" id="pKan"><h1>Kanallar</h1><div class="chips" id="kplat" style="padding:0 0 6px"></div><div id="klist"></div></section>
+<section class="page" id="pProf"><div class="pf" id="prof"></div></section>
 <section class="page" id="pSaved"><h1>Kaydedilenler</h1><div class="grid" id="saved"></div></section>
 
 <nav id="nav">
@@ -149,6 +178,7 @@ a{color:inherit}
   <button data-v="pSearch" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Ara</button>
   <button data-v="pKan" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="18" cy="9" r="3"/><path d="M18 15c2.5 0 4 1.5 4 4"/></svg>Kanallar</button>
   <button data-v="pSaved" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Kayıtlı</button>
+  <button data-v="pProf" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Profil</button>
 </nav>
 <div class="toast" id="toast"></div>
 
@@ -161,11 +191,12 @@ let st={seen:{},saved:{}};try{Object.assign(st,JSON.parse(localStorage.getItem('
 const keep=()=>{try{localStorage.setItem('akis',JSON.stringify(st))}catch(e){}};
 let vids=[],chans=[],plat='',cat='',q='',scat='',kplat='',view='feed',focusId=null,focusSeek=0;
 const norm=t=>String(t||'').toLocaleLowerCase('tr');
-const PL=[['','Senin için'],['yt','YouTube'],['tt','TikTok'],['ig','Instagram'],['x','X']];
-const PN={yt:'YouTube',tt:'TikTok',ig:'Instagram',x:'X'};
+const PL=[['','Senin için'],['yt','YouTube'],['tt','TikTok'],['ig','Instagram'],['x','X'],['f','Öz']];
+const PN={yt:'YouTube',tt:'TikTok',ig:'Instagram',x:'X',f:'Öz'};
 
 function embed(v){
   const u=v.url||'';let m;
+  if(v.file)return{k:'f',file:v.file,tall:true};
   if(m=u.match(/youtube\.com\/shorts\/([\w-]{6,})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0&modestbranding=1&enablejsapi=1&mute=1&loop=1&playlist=${m[1]}`,tall:true,k:'yt'};
   if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0&modestbranding=1&enablejsapi=1&mute=1`,tall:v.type==='short',k:'yt'};
   if(m=u.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))return{src:`https://www.instagram.com/${m[1]==='reels'?'reel':m[1]}/${m[2]}/embed`,tall:true,k:'ig'};
@@ -198,8 +229,8 @@ function chips(){
 
 function card(v){
   const e=embed(v),k=e?e.k:pk(v),ok=/^https:\/\//.test(v.url||'');
-  return `<section class="c ${st.seen[v.id]?'seenc':''}" data-id="${esc(v.id)}" data-src="${e?esc(e.src):''}" data-k="${k}">
-  <div class="v ${e&&e.k==='ig'?'g':e&&e.k==='tt'?'tk':e&&e.tall?'t':'w'}"><div class="ph">${e?'<i></i>':'Burada oynatılamıyor'}</div></div>
+  return `<section class="c ${st.seen[v.id]?'seenc':''}" data-id="${esc(v.id)}" data-src="${e&&e.src?esc(e.src):''}" data-k="${k}">
+  ${k==='f'?`<div class="v t fv"><video src="${esc(v.file)}" playsinline loop muted preload="metadata" controls></video></div>`:`<div class="v ${e&&e.k==='ig'?'g':e&&e.k==='tt'?'tk':e&&e.tall?'t':'w'}"><div class="ph">${e?'<i></i>':'Burada oynatılamıyor'}</div></div>`}
   <div class="side">
     <button data-a="save" class="${st.saved[v.id]?'on':''}" aria-label="Kaydet">${I.save}<span>${st.saved[v.id]?'Kayıtlı':'Kaydet'}</span></button>
     <button data-a="seen" class="seen ${st.seen[v.id]?'on':''}" aria-label="İzlendi">${I.seen}<span>İzledim</span></button>
@@ -209,7 +240,7 @@ function card(v){
   </div>
   ${k==='yt'||k==='tt'?'<div class="bar"><i></i><b></b><span></span></div>':''}
   <div class="cap">
-    <div class="who"><span class="av ${k}">${ini(v.creator||PN[k])}</span>${esc(v.creator||PN[k]||v.platform)}</div>
+    <div class="who"${v.uname?` data-u="${esc(v.uname)}"`:''}><span class="av ${v.uname?'f':k}">${ini(v.creator||PN[k])}</span>${esc(v.creator||PN[k]||v.platform)}</div>
     <h2>${esc(v.title)}</h2>
     ${v.why?`<p data-a="more">${esc(v.why)}</p>`:''}
     <div class="tags">${v.top?'<span class="gold">Günün seçimi</span>':''}${v.category?`<span>${esc(v.category)}</span>`:''}${v.date?`<span>${esc(day(v.date))}</span>`:''}${v.duration?`<span>${esc(v.duration)}</span>`:''}</div>
@@ -276,6 +307,7 @@ function activate(i){if(i===act||!cards[i])return;
       else if(f&&Math.abs(j-i)>2){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}});
     const cur=cards[i];cur._paused=false;cur.querySelector('.shield')?.classList.remove('p');if(cur.dataset.k==='tt'){const sw=cur.querySelector('.shield');if(sw&&!cur._paused){cur._wT=cur._t||0;sw.classList.add('w');setTimeout(()=>{if(sw.classList.contains('w')&&cards[act]===cur){sw.classList.remove('w');sw.classList.add('p');cur._paused=true}},6000)}}
     [0,700,1600,3000,5000].forEach(t=>setTimeout(()=>{if(cards[act]===cur&&!cur._paused)ctl(cur,'play')},t));
+    cards.forEach((c,j)=>{const vd=c&&c.querySelector('video');if(!vd)return;if(j===i){vd.muted=!snd;vd.play().catch(()=>{vd.muted=true;vd.play().catch(()=>{})})}else vd.pause()});
 }
 feed.addEventListener('scroll',()=>{if(view!=='feed'||!H)return;const i=Math.round(feed.scrollTop/H);windowAt(i);clearTimeout(scT);scT=setTimeout(()=>activate(Math.round(feed.scrollTop/H)),110)},{passive:true});
 addEventListener('resize',()=>{if(view!=='feed'||!list.length)return;const i=Math.max(0,act);H=feed.clientHeight;const tr=$('track');if(!tr)return;tr.style.height=list.length*H+'px';cards.forEach((el,j)=>el&&place(el,j));feed.scrollTop=i*H});
@@ -301,13 +333,13 @@ function renderSaved(){const list=vids.filter(v=>st.saved[v.id]);$('saved').inne
 function show(v){
   view=v;
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-  for(const p of ['pSearch','pKan','pSaved'])$(p).style.display=p===v?'block':'none';
+  for(const p of ['pSearch','pKan','pSaved','pProf'])$(p).style.display=p===v?'block':'none';
   $('top').style.display=v==='feed'?'':'none';
   if(v==='feed')renderFeed();else{feed.innerHTML='';cards=[];act=-1}
-  if(v==='pSearch')renderSearch();if(v==='pKan')renderKan();if(v==='pSaved')renderSaved();
+  if(v==='pSearch')renderSearch();if(v==='pKan')renderKan();if(v==='pSaved')renderSaved();if(v==='pProf')renderProf();
 }
 
-$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){if(b.dataset.v==='pProf')other=null;show(b.dataset.v)}});
 $('top').addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-c]');if(!b)return;if('p' in b.dataset){plat=b.dataset.p;cat=''}else cat=b.dataset.c;renderFeed();feed.scrollTo({top:0})});
 $('pSearch').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b){scat=b.dataset.sc;renderSearch()}});
 $('pKan').addEventListener('click',e=>{const b=e.target.closest('[data-kp]');if(b){kplat=b.dataset.kp;renderKan()}});
@@ -326,9 +358,97 @@ feed.addEventListener('click',async e=>{
 });
 addEventListener('keydown',e=>{if(view!=='feed'||e.target.tagName==='INPUT')return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();feed.scrollBy({top:(e.key==='ArrowDown'?1:-1)*feed.clientHeight,behavior:'smooth'})}});
 
+
+// ---- Profiller ve video yükleme (Supabase) ----
+const SB_URL='https://piwxceqzkxtygrolmqsf.supabase.co',SB_KEY='sb_publishable_9IQU-JnyLCGDGwSdcjI4bQ_eOE9FzjS';
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+const CATS=['İş & girişim','AI & teknoloji','Tarih & bilim','Üretim & kendin yap','Kripto & finans','İçerik üretimi','Genel kültür'];
+const fileUrl=p=>`${SB_URL}/storage/v1/object/public/uploads/${p}`;
+const subToVid=s=>({id:'u-'+s.id,title:s.title,category:s.category||'',why:s.note||'',date:(s.created_at||'').slice(0,10),
+  url:s.kind==='link'?s.url:'',file:s.kind==='file'?fileUrl(s.storage_path):null,platform:s.platform||'Öz',
+  creator:s.profiles?'@'+s.profiles.username:'Öz',uname:s.profiles?.username||''});
+async function userVids(){if(!sb)return[];try{const{data,error}=await sb.from('submissions').select('*,profiles(username,display_name)').eq('status','approved').order('created_at',{ascending:false}).limit(300);if(error)throw error;return(data||[]).map(subToVid)}catch(e){return[]}}
+let me=null,myProf=null,pmode='login',upKind='link',other=null;
+async function loadMe(){if(!sb)return;const{data}=await sb.auth.getSession();me=data.session?.user||null;myProf=null;if(me){const r=await sb.from('profiles').select('*').eq('id',me.id).maybeSingle();myProf=r.data}}
+loadMe();
+if(sb)sb.auth.onAuthStateChange(async(ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'){await loadMe();if(view==='pProf')renderProf()}});
+const catOpts=()=>CATS.map(c=>`<option>${esc(c)}</option>`).join('');
+const stTxt={pending:'İnceleniyor',approved:'Yayında',rejected:'Reddedildi'};
+async function renderProf(){const el=$('prof');
+  if(!sb){el.innerHTML='<h1>Profil</h1><p style="color:var(--mut)">Bağlantı kurulamadı, internetini kontrol et.</p>';return}
+  if(other)return renderOther(other);
+  if(!me){el.innerHTML=`<h1>Profil</h1><form class="fm" id="authf">
+    <h3>${pmode==='login'?'Giriş yap':'Hesap oluştur'}</h3>
+    <p>${pmode==='login'?'Video paylaşmak ve profilini görmek için giriş yap.':'Faydalı videolarını herkesle paylaş.'}</p>
+    ${pmode==='signup'?'<input name="u" placeholder="Kullanıcı adı (ör. baran_b)" autocomplete="username" required pattern="[a-zA-Z0-9_.]{3,24}">':''}
+    <input name="e" type="email" placeholder="E-posta" autocomplete="email" required>
+    <input name="p" type="password" placeholder="Şifre (en az 6 karakter)" minlength="6" autocomplete="${pmode==='login'?'current-password':'new-password'}" required>
+    <p class="err" id="aerr"></p>
+    <button class="btn pri" type="submit">${pmode==='login'?'Giriş yap':'Kayıt ol'}</button>
+    <p style="text-align:center">${pmode==='login'?'Hesabın yok mu? <a href="#" class="lnk" data-pm="signup">Kayıt ol</a>':'Hesabın var mı? <a href="#" class="lnk" data-pm="login">Giriş yap</a>'}</p></form>`;return}
+  const pr=myProf||{username:'?'};
+  const{data:mine}=await sb.from('submissions').select('*').eq('user_id',me.id).order('created_at',{ascending:false});
+  const ok=(mine||[]).filter(x=>x.status==='approved').length;
+  el.innerHTML=`<div class="hd"><div class="big">${ini(pr.display_name||pr.username)}</div><div><b>${esc(pr.display_name||pr.username)}</b><small>@${esc(pr.username)}</small></div></div>
+   ${pr.bio?`<p class="bio">${esc(pr.bio)}</p>`:''}
+   <div class="st"><span><b>${ok}</b>yayında</span><span><b>${(mine||[]).length}</b>gönderi</span></div>
+   <div class="row2"><button class="btn pri" data-pa="up">+ Video ekle</button><button class="btn" data-pa="edit">Profili düzenle</button></div>
+   <div id="pform"></div>
+   <div class="mine">${(mine||[]).map(x=>`<div class="mi"><div><b>${esc(x.title)}</b><small>${x.kind==='file'?'Dosya':'Link'}${x.category?' · '+esc(x.category):''}${x.status==='rejected'&&x.reason?' · '+esc(x.reason):''}</small></div><span class="badge ${x.status}">${stTxt[x.status]}</span>${x.status==='approved'?`<button data-go="u-${x.id}" aria-label="İzle">▶</button>`:''}<button data-del="${x.id}" data-sp="${esc(x.storage_path||'')}" aria-label="Sil">×</button></div>`).join('')||'<p style="color:var(--mut)">Henüz gönderin yok. İlk faydalı videonu ekle; kısa bir incelemeden sonra akışta yayınlanır.</p>'}</div>
+   <div class="row2" style="margin-top:22px"><button class="btn" data-pa="out">Çıkış yap</button></div>`;
+}
+async function renderOther(u){const el=$('prof');
+  const{data:pr}=await sb.from('profiles').select('*').eq('username',u).maybeSingle();
+  if(!pr){el.innerHTML='<h1>Profil bulunamadı</h1><button class="btn" data-pa="back">Geri</button>';return}
+  const{data:vs}=await sb.from('submissions').select('*').eq('user_id',pr.id).eq('status','approved').order('created_at',{ascending:false});
+  el.innerHTML=`<div class="hd"><div class="big">${ini(pr.display_name||pr.username)}</div><div><b>${esc(pr.display_name||pr.username)}</b><small>@${esc(pr.username)}</small></div></div>
+   ${pr.bio?`<p class="bio">${esc(pr.bio)}</p>`:''}<div class="st"><span><b>${(vs||[]).length}</b>video</span></div>
+   <div class="grid">${(vs||[]).map(x=>tile(subToVid(x))).join('')||'<p style="grid-column:1/-1;color:var(--mut)">Henüz yayında video yok.</p>'}</div>
+   <div class="row2" style="margin-top:18px"><button class="btn" data-pa="back">Benim profilim</button></div>`}
+function upForm(){$('pform').innerHTML=`<form class="fm" id="upf"><h3>Video ekle</h3>
+  <p>Öğreten, işe yarayan videolar. Takipçi/beğeni kasan, tık tuzağı içerikler yayınlanmaz.</p>
+  <div class="seg"><button type="button" data-uk="link" aria-pressed="${upKind==='link'}">Link yapıştır</button><button type="button" data-uk="file" aria-pressed="${upKind==='file'}">Dosya yükle</button></div>
+  ${upKind==='link'?'<input name="url" type="url" placeholder="YouTube, TikTok, Instagram veya X linki" required>':'<input name="f" type="file" accept="video/mp4,video/quicktime,video/webm" required><p>En fazla 50 MB.</p>'}
+  <input name="t" placeholder="Başlık" required minlength="3" maxlength="140">
+  <select name="c">${catOpts()}</select>
+  <textarea name="n" placeholder="Bu video neden faydalı? (isteğe bağlı)" maxlength="300"></textarea>
+  <p class="err" id="uerr"></p><button class="btn pri" type="submit">Gönder</button></form>`}
+function editForm(){const pr=myProf||{};$('pform').innerHTML=`<form class="fm" id="edf"><h3>Profili düzenle</h3>
+  <input name="d" placeholder="Görünen ad" maxlength="50" value="${esc(pr.display_name||'')}">
+  <textarea name="b" placeholder="Hakkında" maxlength="160">${esc(pr.bio||'')}</textarea>
+  <p class="err" id="eerr"></p><button class="btn pri" type="submit">Kaydet</button></form>`}
+$('pProf').addEventListener('click',async e=>{
+  const pm=e.target.closest('[data-pm]');if(pm){e.preventDefault();pmode=pm.dataset.pm;renderProf();return}
+  const uk=e.target.closest('[data-uk]');if(uk){upKind=uk.dataset.uk;upForm();return}
+  const d=e.target.closest('[data-del]');if(d){if(!confirm('Bu gönderi silinsin mi?'))return;if(d.dataset.sp)await sb.storage.from('uploads').remove([d.dataset.sp]);await sb.from('submissions').delete().eq('id',d.dataset.del);toast('Silindi');renderProf();return}
+  const a=e.target.closest('[data-pa]');if(!a)return;const k=a.dataset.pa;
+  if(k==='up')upForm();else if(k==='edit')editForm();else if(k==='out'){await sb.auth.signOut();me=null;renderProf()}else if(k==='back'){other=null;renderProf()}
+});
+$('pProf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,fd=new FormData(f),btn=f.querySelector('[type=submit]');btn.disabled=true;
+  try{
+  if(f.id==='authf'){const em=fd.get('e').trim(),pw=fd.get('p');const er=$('aerr');er.textContent='';
+    if(pmode==='signup'){const u=fd.get('u').trim().toLowerCase();
+      const{data:ex}=await sb.from('profiles').select('id').eq('username',u).maybeSingle();if(ex){er.textContent='Bu kullanıcı adı alınmış.';return}
+      const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{username:u,display_name:fd.get('u').trim()}}});
+      if(error){er.textContent=error.message.includes('registered')?'Bu e-posta zaten kayıtlı.':'Kayıt olmadı: '+error.message;return}
+      if(!data.session){er.className='';er.textContent='Onay e-postası gönderildi. E-postandaki linke tıklayıp giriş yap.';return}
+    }else{const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error){er.textContent='E-posta veya şifre hatalı.';return}}
+    await loadMe();renderProf();return}
+  if(f.id==='edf'){const{error}=await sb.from('profiles').update({display_name:fd.get('d').trim()||null,bio:fd.get('b').trim()||null}).eq('id',me.id);if(error){$('eerr').textContent='Kaydedilemedi.';return}await loadMe();toast('Profil güncellendi');renderProf();return}
+  if(f.id==='upf'){const er=$('uerr');er.textContent='';const row={user_id:me.id,kind:upKind,title:fd.get('t').trim(),category:fd.get('c'),note:fd.get('n').trim()||null};
+    if(upKind==='link'){const u=fd.get('url').trim();const e2=embed({url:u});if(!e2){er.textContent='Bu link desteklenmiyor. YouTube, TikTok, Instagram veya X linki yapıştır.';return}row.url=u;row.platform=PN[e2.k]}
+    else{const file=fd.get('f');if(!file||!file.size){er.textContent='Bir video seç.';return}if(file.size>50*1024*1024){er.textContent='Dosya 50 MB’den büyük.';return}
+      btn.textContent='Yükleniyor…';const ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'');const path=`${me.id}/${Date.now()}.${ext}`;
+      const{error:ue}=await sb.storage.from('uploads').upload(path,file,{contentType:file.type||'video/mp4'});if(ue){er.textContent='Yüklenemedi: '+ue.message;return}row.storage_path=path;row.platform='Öz'}
+    const{error}=await sb.from('submissions').insert(row);if(error){er.textContent='Gönderilemedi: '+error.message;return}
+    toast('Gönderildi, incelemeye alındı');renderProf();return}
+  }finally{btn.disabled=false}
+});
+feed.addEventListener('click',e=>{const w=e.target.closest('.who[data-u]');if(!w)return;e.stopPropagation();other=w.dataset.u;show('pProf')},true);
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 fetch('creators.json?t='+Date.now()).then(r=>r.json()).then(d=>{chans=d;if(view==='pKan')renderKan()}).catch(()=>{});
-fetch('videos.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+Promise.all([fetch('videos.json?t='+Date.now()).then(r=>r.json()),userVids()]).then(([d,uv])=>{if(uv.length)d=[...(Array.isArray(d)?d:d.videos||[]),...uv];
   // Her açılışta karıştır: hiç gösterilmemişler önce, yeni tarihliler biraz öne; daha önce görülenler sona
   const now=Date.now(),sh=st.shown||{};
   const score=v=>{const age=v.date?Math.max(0,(now-new Date(v.date+'T12:00').getTime())/864e5):30;
