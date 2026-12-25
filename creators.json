@@ -236,5 +236,26 @@
   "url": "https://www.tiktok.com/@lazerakademisi",
   "category": "Üretim & kendin yap",
   "why": "Fiber lazer kesimde teknik, pratik atölye bilgisi."
+ },
+ {
+  "name": "@entr.lab",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/entr.lab/",
+  "category": "İş & girişim",
+  "why": "Dünyadan girişim ve iş modellerini kısa, net anlatıyor."
+ },
+ {
+  "name": "@basit.muhendislik",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/basit.muhendislik/",
+  "category": "Genel kültür",
+  "why": "Gündelik durumların arkasındaki fiziği sade anlatıyor."
+ },
+ {
+  "name": "@mekanik_studio",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/mekanik_studio/",
+  "category": "Tarih & bilim",
+  "why": "Motor parçalarını seri halinde animasyonla açıklıyor."
  }
 ]
