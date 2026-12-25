@@ -45,12 +45,12 @@ a{color:inherit}
 #feed::-webkit-scrollbar{display:none}
 .c{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:radial-gradient(120% 70% at 50% 40%,#0d2236,var(--bg))}
 .v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:var(--nb)}
-.v iframe{border:0;background:#000;display:block}
+.v iframe{border:0;background:transparent;display:block;position:relative}
 .t iframe{height:100%;aspect-ratio:9/16;max-width:100%}
 .w iframe{width:100%;aspect-ratio:16/9;max-height:100%}
-.tk .clip{position:relative;height:100%;aspect-ratio:7.65/16;max-width:100%;overflow:hidden;background:#000}
+.tk .clip{position:relative;height:100%;aspect-ratio:7.65/16;max-width:100%;overflow:hidden;background:transparent}
 .tk .clip iframe{position:absolute;left:0;top:0;height:100%;width:117.7%}
-.g .clip{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;overflow:hidden;background:#000}
+.g .clip{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;overflow:hidden;background:transparent}
 .g .clip iframe{position:absolute;left:50%;top:-54px;width:142.3%;height:calc(100% + 54px + 320px);transform:translateX(-50%)}
 .v{background:#000}
 .ph{position:absolute;inset:0;justify-content:center;background:var(--po,none) center/cover no-repeat;color:var(--mut);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -349,7 +349,7 @@ function activate(i){if(i===act||!cards[i])return;
     cards.forEach((c,j)=>{const box=c.querySelector('.v');let f=box.querySelector('iframe');
       if(j===prev&&f){ if(c.dataset.k!=='tt')ctl(c,'pause');box.innerHTML='<div class="ph"><i></i></div>';f=null;delete c.dataset.ready }
       const isTT=c.dataset.k==='tt'||c.dataset.k==='yt';if(isTT&&j!==i&&j!==i+1&&j!==i+2){if(f&&j!==prev){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}return}
-      if((Math.abs(j-i)<=1||(isTT&&j===i+2))&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:box.classList.contains('tk')?`<div class="clip">${fr}</div><div class="shield w"></div>`:fr+(isTT?'<div class="shield"></div>':'');f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='tt'){setTimeout(()=>{if(c.querySelector('.shield.w')&&cards[act]===c)ctl(c,'play')},3500);setTimeout(()=>{const sw=c.querySelector('.shield.w');if(sw&&cards[act]===c){sw.classList.remove('w');sw.classList.add('p');c._paused=true}},6000)}if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c&&!c._paused)ctl(c,'play')},t))})}}
+      if((Math.abs(j-i)<=1||(isTT&&j===i+2))&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML='<div class="ph"></div>'+(box.classList.contains('g')?`<div class="clip">${fr}</div>`:box.classList.contains('tk')?`<div class="clip">${fr}</div><div class="shield w"></div>`:fr+(isTT?'<div class="shield"></div>':''));f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='tt'){setTimeout(()=>{if(c.querySelector('.shield.w')&&cards[act]===c)ctl(c,'play')},3500);setTimeout(()=>{const sw=c.querySelector('.shield.w');if(sw&&cards[act]===c){sw.classList.remove('w');sw.classList.add('p');c._paused=true}},6000)}if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c&&!c._paused)ctl(c,'play')},t))})}}
       else if(f&&Math.abs(j-i)>2){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}});
     const cur=cards[i];cur._paused=false;cur.querySelector('.shield')?.classList.remove('p');if(cur.dataset.k==='tt'){const sw=cur.querySelector('.shield');if(sw&&!cur._paused){cur._wT=cur._t||0;sw.classList.add('w');setTimeout(()=>{if(sw.classList.contains('w')&&cards[act]===cur){sw.classList.remove('w');sw.classList.add('p');cur._paused=true}},6000)}}
     [0,700,1600,3000,5000].forEach(t=>setTimeout(()=>{if(cards[act]===cur&&!cur._paused)ctl(cur,'play')},t));
