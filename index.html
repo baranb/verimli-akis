@@ -288,7 +288,7 @@ function card(v){
 </section>`;
 }
 
-let io,cards=[],act=-1,snd=false;
+let io,cards=[],act=-1,snd=false,sndOK=false;
 // Oynatıcı hazır olunca (TikTok onPlayerReady, YouTube onReady) aktif videoyu başlat
 addEventListener('message',e=>{let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}if(!d||typeof d!=='object')return;
   const c=cards.find(c=>c.querySelector('iframe')?.contentWindow===e.source);if(!c)return;
@@ -309,13 +309,13 @@ feed.addEventListener('pointerdown',e=>{const b=e.target.closest('.bar');if(!b)r
   let p=at(e);const mv=ev=>{p=at(ev)};const up=()=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up);b.classList.remove('drag');seek(c,p*c._du)};
   b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)});
 // Oynatıcı kontrolü: YouTube ve TikTok postMessage ile oynat/durdur/ses
-function ctl(c,cmd){const f=c.querySelector('iframe');if(!f||!f.contentWindow)return;const k=c.dataset.k;if(cmd==='play'){c._paused=false;c.querySelector('.shield')?.classList.remove('p')}
+function ctl(c,cmd,direct){const f=c.querySelector('iframe');if(!f||!f.contentWindow)return;const k=c.dataset.k;if(cmd==='play'){c._paused=false;c.querySelector('.shield')?.classList.remove('p')}
   const yt=(func)=>f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:[]}),'*');
   const tt=(type)=>f.contentWindow.postMessage({type,'x-tiktok-player':true},'*');
   const send=k==='yt'?yt:tt;const P=k==='yt'?'playVideo':'play',Pa=k==='yt'?'pauseVideo':'pause';
-  if(cmd==='play'){send('mute');send(P);
+  if(cmd==='play'&&direct){send(P)}else if(cmd==='play'){send('mute');send(P);
     // telefon sesli başlatmayı engelleyebilir: önce sessiz başlat, ses açıksa sonra aç; video takılırsa sessize geri dön
-    if(snd){clearTimeout(c._ut);c._ut=setTimeout(()=>{if(cards[act]!==c||c._paused)return;const t0=c._t||0;send('unMute');setTimeout(()=>{if(cards[act]===c&&!c._paused&&(c._t||0)<=t0+0.2){send('mute');send(P)}},1500)},900)}}
+    if(snd){clearTimeout(c._ut);c._ut=setTimeout(()=>{if(cards[act]!==c||c._paused)return;const t0=c._t||0;send('unMute');setTimeout(()=>{if(cards[act]===c&&!c._paused&&(c._t||0)<=t0+0.2){send('mute');send(P)}},2500)},sndOK?150:900)}}
   else if(cmd==='pause')send(Pa);else send(cmd)
 }
 // Sanal akış: oyunlardaki gibi sadece bulunduğun videonun çevresi (±3 kart) çizilir, gerisi hafızada tutulmaz
@@ -395,7 +395,7 @@ feed.addEventListener('click',async e=>{
   const sh=e.target.closest('.shield');if(sh){const c=sh.closest('.c');if(c._paused){const t0=c._t||0;ctl(c,'play');if(c.dataset.k==='tt'){sh.classList.add('w');setTimeout(()=>{if(sh.classList.contains('w')&&(c._t||0)<=t0+0.05){sh.classList.remove('w');sh.classList.add('p');c._paused=true}},5000)}}else{ctl(c,'pause');c._paused=true;sh.classList.add('p')}return}
   const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.c'),id=c.dataset.id,a=b.dataset.a;
   if(a==='more'){b.classList.toggle('open');return}
-  if(a==='snd'){snd=!snd;feed.querySelectorAll('[data-a="snd"]').forEach(x=>x.innerHTML=(snd?I.on:I.off)+`<span>${snd?'Ses açık':'Sessiz'}</span>`);ctl(c,snd?(c.dataset.k==='yt'?'unMute':'unMute'):'mute');if(snd)ctl(c,'play');return}
+  if(a==='snd'){snd=!snd;feed.querySelectorAll('[data-a="snd"]').forEach(x=>x.innerHTML=(snd?I.on:I.off)+`<span>${snd?'Ses açık':'Sessiz'}</span>`);clearTimeout(c._ut);if(snd){ctl(c,'unMute');ctl(c,'play',true);const t0=c._t||0;setTimeout(()=>{if((c._t||0)>t0+0.3)sndOK=true},1500)}else ctl(c,'mute');toast(snd?'Ses açıldı':'Ses kapatıldı');return}
   if(a==='copy'){const v=vids.find(x=>x.id===id);try{await navigator.clipboard.writeText(v.url);toast('Link kopyalandı')}catch(err){toast('Kopyalanamadı')}return}
   const k=a==='save'?'saved':'seen';if(st[k][id])delete st[k][id];else st[k][id]=1;keep();
   b.classList.toggle('on',!!st[k][id]);if(a==='save'){b.querySelector('span').textContent=st.saved[id]?'Kayıtlı':'Kaydet';toast(st.saved[id]?'Kaydedildi':'Kayıttan çıkarıldı')}
