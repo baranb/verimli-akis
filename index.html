@@ -467,7 +467,7 @@ Promise.all([fetch('videos.json?t='+Date.now()).then(r=>r.json()),userVids()]).t
   st.order={ids:vids.map(v=>v.id),ts:recent?st.order.ts:now};keep();
   // kaldığın yerden devam (3 saat içinde)
   if(st.pos&&now-st.pos.ts<3*36e5&&vids.some(v=>v.id===st.pos.id)){focusId=st.pos.id;focusSeek=st.pos.t>3?st.pos.t-1:0}
-  show('feed');
+  show(__oauth?'pProf':'feed');
   // uygulamaya geri dönünce aktif videoyu sürdür
   document.addEventListener('visibilitychange',()=>{if(document.hidden){const c=cards[act];if(c){st.pos={id:c.dataset.id,t:c._t||0,ts:Date.now()};if(st.order)st.order.ts=Date.now();keep()}}else if(view==='feed'){const c=cards[act];if(c)setTimeout(()=>ctl(c,'play'),300)}});
 }).catch(()=>{feed.innerHTML='<div class="empty"><div><h2>Liste yüklenemedi</h2>Biraz sonra yeniden dene.</div></div>'});
