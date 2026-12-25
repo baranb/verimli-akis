@@ -155,6 +155,32 @@ a{color:inherit}
 .ph.up{display:grid;place-items:center;color:var(--mut)}
 #nav button{min-width:0}
 @media (display-mode:standalone){html,body{height:100lvh}#feed,.page{bottom:auto;height:100lvh}#nav{bottom:auto;top:calc(100lvh - var(--nb))}}
+
+.navup span{display:grid;place-items:center;width:46px;height:32px;border-radius:11px;background:var(--acc);color:#041322;margin-top:4px}
+.navup svg{width:22px!important;height:22px!important}
+.ptop{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}.ptop b{font-size:17px}.ptop span{width:28px}.ptop button{width:28px;height:28px;display:grid;place-items:center}.ptop svg{width:24px;height:24px}
+.phd{display:flex;align-items:center;gap:18px;margin:0 4px 12px}
+.pav{width:86px;height:86px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;font-size:34px;font-weight:800;color:#041322;background:var(--acc);box-shadow:0 0 0 3px var(--bg),0 0 0 5px #4ef0af80}
+.pst{flex:1;display:flex;justify-content:space-around;text-align:center}.pst b{display:block;font-size:19px}.pst span{color:var(--mut);font-size:12.5px}
+.pnm{margin:0 4px 12px}.pnm b{font-size:15px}.pnm p{margin:3px 0 0;color:#d6e2ee;white-space:pre-wrap}
+.ptabs{display:flex;border-top:1px solid var(--line);margin:4px -14px 2px}.ptabs button{flex:1;padding:11px 0;color:var(--mut);display:grid;place-items:center;border-bottom:2px solid transparent}.ptabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}.ptabs svg{width:22px;height:22px}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0 -14px}
+.pt{position:relative;aspect-ratio:9/16;background:#0d1a2b;overflow:hidden;cursor:pointer}
+.pt img,.pt video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pt .tg{position:absolute;inset:0;padding:8px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;font-weight:700;line-height:1.25}.pt .tg small{opacity:.85}
+.ptt{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 5px;font-style:normal;font-size:11px;font-weight:700;line-height:1.2;background:linear-gradient(#0000,#000b);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pb{position:absolute;left:5px;top:5px;font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px;backdrop-filter:blur(6px)}.pb.pending{background:#000a;color:#fbbf24}.pb.rejected{background:#000a;color:#ff8a8a}
+.pdel{position:absolute;right:4px;top:3px;width:24px;height:24px;border-radius:50%;background:#0009;color:#fff;font-size:16px;line-height:1}
+.pe{text-align:center;padding:40px 20px;color:var(--mut)}.pe b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}.pe p{margin:0 0 16px}.pe .btn{display:inline-block;flex:none;padding:12px 28px}
+.pei{width:70px;height:70px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;margin:0 auto 14px;color:var(--ink)}.pei svg{width:30px;height:30px}
+.pnote{color:var(--mut);font-size:12.5px;text-align:center;margin:14px 0 0}
+.fpick{position:relative;display:block;border:1.5px dashed #4ef0af80;border-radius:14px;padding:16px;text-align:center;color:var(--a1);font-weight:700;cursor:pointer}
+.fpick input{position:absolute;inset:0;opacity:0;cursor:pointer}.fpick span{display:inline-flex;align-items:center;gap:8px}.fpick svg{width:20px;height:20px}
+#upm{position:fixed;inset:0;z-index:30;background:#000a;display:none;align-items:flex-end;justify-content:center}#upm.on{display:flex}
+#upm .sheet{position:relative;width:100%;max-width:560px;max-height:92lvh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:10px 14px calc(16px + env(safe-area-inset-bottom));animation:up .22s ease}
+#upm .fm{background:none;border:0;padding:6px 2px;margin:0}
+.grab{width:40px;height:5px;border-radius:5px;background:#ffffff33;margin:0 auto 6px}.sx{position:absolute;right:12px;top:10px;width:30px;height:30px;color:var(--mut);font-size:18px}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -178,10 +204,12 @@ a{color:inherit}
 <nav id="nav">
   <button data-v="feed" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>Akış</button>
   <button data-v="pSearch" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Ara</button>
+  <button data-v="up" class="navup" aria-label="Video paylaş"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
   <button data-v="pKan" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="18" cy="9" r="3"/><path d="M18 15c2.5 0 4 1.5 4 4"/></svg>Kanallar</button>
   <button data-v="pSaved" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Kayıtlı</button>
   <button data-v="pProf" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Profil</button>
 </nav>
+<div id="upm"><div class="sheet"><div class="grab"></div><button class="sx" data-pa="close" aria-label="Kapat">✕</button><div id="upb"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -218,6 +246,9 @@ const I={
  save:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2.5h12a1 1 0 0 1 1 1V22l-7-4.5L5 22V3.5a1 1 0 0 1 1-1z"/></svg>',
  seen:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.3-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg>',
  open:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14z"/><path d="M5 5h6v2H7v10h10v-4h2v6H5z"/></svg>',
+ grid:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
  share:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3l9 8-9 8v-5c-5 0-8.5 1.5-11 6 1-6 4-11 11-12z"/></svg>'
 };
 
@@ -334,14 +365,14 @@ function renderSaved(){const list=vids.filter(v=>st.saved[v.id]);$('saved').inne
 
 function show(v){
   view=v;
-  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  document.querySelectorAll('#nav button[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   for(const p of ['pSearch','pKan','pSaved','pProf'])$(p).style.display=p===v?'block':'none';
   $('top').style.display=v==='feed'?'':'none';
   if(v==='feed')renderFeed();else{feed.innerHTML='';cards=[];act=-1}
   if(v==='pSearch')renderSearch();if(v==='pKan')renderKan();if(v==='pSaved')renderSaved();if(v==='pProf')renderProf();
 }
 
-$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){if(b.dataset.v==='pProf')other=null;show(b.dataset.v)}});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='up'){openUp();return}if(b.dataset.v==='pProf')other=null;show(b.dataset.v)});
 $('top').addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-c]');if(!b)return;if('p' in b.dataset){plat=b.dataset.p;cat=''}else cat=b.dataset.c;renderFeed();feed.scrollTo({top:0})});
 $('pSearch').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b){scat=b.dataset.sc;renderSearch()}});
 $('pKan').addEventListener('click',e=>{const b=e.target.closest('[data-kp]');if(b){kplat=b.dataset.kp;renderKan()}});
@@ -373,6 +404,7 @@ async function userVids(){if(!sb)return[];try{const{data,error}=await sb.from('s
 let me=null,myProf=null,pmode='login',upKind='link',other=null;
 async function loadMe(){if(!sb)return;const{data}=await sb.auth.getSession();me=data.session?.user||null;myProf=null;if(me){const r=await sb.from('profiles').select('*').eq('id',me.id).maybeSingle();myProf=r.data}}
 loadMe();
+const __u=new URLSearchParams(location.search).get('u');if(__u)other=__u;
 const __oauth=/access_token=|code=/.test(location.hash+location.search);
 if(sb)sb.auth.onAuthStateChange(async(ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'){await loadMe();if(ev==='SIGNED_IN'&&__oauth&&view!=='pProf'){history.replaceState(null,'',location.pathname);show('pProf')}else if(view==='pProf')renderProf()}});
 const catOpts=()=>CATS.map(c=>`<option>${esc(c)}</option>`).join('');
@@ -393,44 +425,68 @@ async function renderProf(){const el=$('prof');
     <p style="text-align:center">${pmode==='login'?'Hesabın yok mu? <a href="#" class="lnk" data-pm="signup">Kayıt ol</a>':'Hesabın var mı? <a href="#" class="lnk" data-pm="login">Giriş yap</a>'}</p></form>`;return}
   const pr=myProf||{username:'?'};
   const{data:mine}=await sb.from('submissions').select('*').eq('user_id',me.id).order('created_at',{ascending:false});
-  const ok=(mine||[]).filter(x=>x.status==='approved').length;
-  el.innerHTML=`<div class="hd"><div class="big">${ini(pr.display_name||pr.username)}</div><div><b>${esc(pr.display_name||pr.username)}</b><small>@${esc(pr.username)}</small></div></div>
-   ${pr.bio?`<p class="bio">${esc(pr.bio)}</p>`:''}
-   <div class="st"><span><b>${ok}</b>yayında</span><span><b>${(mine||[]).length}</b>gönderi</span></div>
-   <div class="row2"><button class="btn pri" data-pa="up">+ Video ekle</button><button class="btn" data-pa="edit">Profili düzenle</button></div>
-   <div id="pform"></div>
-   <div class="mine">${(mine||[]).map(x=>`<div class="mi"><div><b>${esc(x.title)}</b><small>${x.kind==='file'?'Dosya':'Link'}${x.category?' · '+esc(x.category):''}${x.status==='rejected'&&x.reason?' · '+esc(x.reason):''}</small></div><span class="badge ${x.status}">${stTxt[x.status]}</span>${x.status==='approved'?`<button data-go="u-${x.id}" aria-label="İzle">▶</button>`:''}<button data-del="${x.id}" data-sp="${esc(x.storage_path||'')}" aria-label="Sil">×</button></div>`).join('')||'<p style="color:var(--mut)">Henüz gönderin yok. İlk faydalı videonu ekle; kısa bir incelemeden sonra akışta yayınlanır.</p>'}</div>
-   <div class="row2" style="margin-top:22px"><button class="btn" data-pa="out">Çıkış yap</button></div>`;
+  const L=mine||[],ok=L.filter(x=>x.status==='approved').length,pend=L.filter(x=>x.status==='pending').length;
+  const svd=vids.filter(v=>st.saved[v.id]);
+  el.innerHTML=profHead(pr,[[L.length,'Gönderi'],[ok,'Yayında'],[svd.length,'Kayıtlı']],true)+
+   `<div class="ptabs"><button data-pt="g" aria-pressed="${ptab==='g'}" aria-label="Gönderiler">${I.grid}</button><button data-pt="s" aria-pressed="${ptab==='s'}" aria-label="Kaydedilenler">${I.save}</button></div>`+
+   (ptab==='g'?(L.length?`<div class="pg">${L.map(x=>thumb(x,true)).join('')}</div>`:`<div class="pe"><div class="pei">${I.plus}</div><b>İlk videonu paylaş</b><p>Öğreten, işe yarayan bir video ekle. Kısa bir incelemeden sonra akışta yayınlanır.</p><button class="btn pri" data-pa="up">Video paylaş</button></div>`)
+   :(svd.length?`<div class="pg">${svd.map(v=>thumbV(v)).join('')}</div>`:'<div class="pe"><b>Kaydettiğin videolar burada</b><p>Akışta Kaydet\'e bastığın videolar bu sekmede toplanır.</p></div>'))+
+   (pend?`<p class="pnote">${pend} gönderin inceleniyor. Onaylanınca akışa düşer.</p>`:'');
 }
+let ptab='g';
+function avHtml(pr,cls){return pr.avatar_url?`<img class="${cls}" src="${esc(pr.avatar_url)}" alt="" referrerpolicy="no-referrer">`:`<div class="${cls}">${ini(pr.display_name||pr.username)}</div>`}
+function profHead(pr,stats,mine){return `<div class="ptop"><span></span><b>@${esc(pr.username)}</b>${mine?`<button data-pa="menu" aria-label="Menü">${I.menu}</button>`:`<button data-pa="back" aria-label="Geri">✕</button>`}</div>
+  <div class="phd">${avHtml(pr,'pav')}<div class="pst">${stats.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div></div>
+  <div class="pnm"><b>${esc(pr.display_name||pr.username)}</b>${pr.bio?`<p>${esc(pr.bio)}</p>`:''}</div>
+  ${mine?`<div class="row2"><button class="btn" data-pa="edit">Profili düzenle</button><button class="btn" data-pa="share">Profili paylaş</button></div><div id="pform"></div>`:`<div class="row2"><button class="btn" data-pa="share" data-un="${esc(pr.username)}">Profili paylaş</button></div>`}`}
+const ytId=u=>(String(u||'').match(/(?:youtube\.com\/(?:shorts\/|watch\?(?:.*&)?v=|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/)||[])[1];
+function thumbInner(x){const g=CC[x.category]||['#4ef0af','#1593eb'];
+  if(x.kind==='file'&&x.storage_path)return `<video src="${esc(fileUrl(x.storage_path))}#t=0.5" muted playsinline preload="metadata"></video>`;
+  const y=ytId(x.url);if(y)return `<img src="https://i.ytimg.com/vi/${y}/hqdefault.jpg" alt="" loading="lazy">`;
+  return `<div class="tg" style="background:linear-gradient(150deg,${g[0]},${g[1]})"><small>${esc(x.platform||'')}</small><b>${esc(x.title)}</b></div>`}
+function thumb(x,mine){const ap=x.status==='approved';
+  return `<div class="pt" ${ap?`data-go="u-${x.id}"`:`data-st="${x.status}" data-rs="${esc(x.reason||'')}"`}>${thumbInner(x)}
+   ${!ap?`<span class="pb ${x.status}">${stTxt[x.status]}</span>`:''}${mine?`<button class="pdel" data-del="${x.id}" data-sp="${esc(x.storage_path||'')}" aria-label="Sil">×</button>`:''}<i class="ptt">${esc(x.title)}</i></div>`}
+function thumbV(v){const y=ytId(v.url),g=CC[v.category]||['#4ef0af','#1593eb'];
+  return `<div class="pt" data-go="${esc(v.id)}">${v.file?`<video src="${esc(v.file)}#t=0.5" muted playsinline preload="metadata"></video>`:y?`<img src="https://i.ytimg.com/vi/${y}/hqdefault.jpg" alt="" loading="lazy">`:`<div class="tg" style="background:linear-gradient(150deg,${g[0]},${g[1]})"><small>${esc(PN[pk(v)]||v.platform||'')}</small><b>${esc(v.title)}</b></div>`}<i class="ptt">${esc(v.title)}</i></div>`}
 async function renderOther(u){const el=$('prof');
   const{data:pr}=await sb.from('profiles').select('*').eq('username',u).maybeSingle();
   if(!pr){el.innerHTML='<h1>Profil bulunamadı</h1><button class="btn" data-pa="back">Geri</button>';return}
   const{data:vs}=await sb.from('submissions').select('*').eq('user_id',pr.id).eq('status','approved').order('created_at',{ascending:false});
-  el.innerHTML=`<div class="hd"><div class="big">${ini(pr.display_name||pr.username)}</div><div><b>${esc(pr.display_name||pr.username)}</b><small>@${esc(pr.username)}</small></div></div>
-   ${pr.bio?`<p class="bio">${esc(pr.bio)}</p>`:''}<div class="st"><span><b>${(vs||[]).length}</b>video</span></div>
-   <div class="grid">${(vs||[]).map(x=>tile(subToVid(x))).join('')||'<p style="grid-column:1/-1;color:var(--mut)">Henüz yayında video yok.</p>'}</div>
-   <div class="row2" style="margin-top:18px"><button class="btn" data-pa="back">Benim profilim</button></div>`}
-function upForm(){$('pform').innerHTML=`<form class="fm" id="upf"><h3>Video ekle</h3>
+  el.innerHTML=profHead(pr,[[(vs||[]).length,'Video']],false)+`<div class="ptabs"><button aria-pressed="true">${I.grid}</button></div>`+
+   ((vs||[]).length?`<div class="pg">${vs.map(x=>thumb(x,false)).join('')}</div>`:'<div class="pe"><b>Henüz yayında video yok</b></div>')}
+let upEl=null;
+function upForm(el){upEl=el||upEl||$('pform');upEl.innerHTML=`<form class="fm" id="upf"><h3>Video paylaş</h3>
   <p>Öğreten, işe yarayan videolar. Takipçi/beğeni kasan, tık tuzağı içerikler yayınlanmaz.</p>
   <div class="seg"><button type="button" data-uk="link" aria-pressed="${upKind==='link'}">Link yapıştır</button><button type="button" data-uk="file" aria-pressed="${upKind==='file'}">Dosya yükle</button></div>
-  ${upKind==='link'?'<input name="url" type="url" placeholder="YouTube, TikTok, Instagram veya X linki" required>':'<input name="f" type="file" accept="video/mp4,video/quicktime,video/webm" required><p>En fazla 50 MB.</p>'}
+  ${upKind==='link'?'<input name="url" type="url" placeholder="YouTube, TikTok, Instagram veya X linki" required>':'<label class="fpick"><input name="f" type="file" accept="video/mp4,video/quicktime,video/webm" required><span>'+I.plus+'Videonu seç (en fazla 50 MB)</span></label>'}
   <input name="t" placeholder="Başlık" required minlength="3" maxlength="140">
   <select name="c">${catOpts()}</select>
   <textarea name="n" placeholder="Bu video neden faydalı? (isteğe bağlı)" maxlength="300"></textarea>
-  <p class="err" id="uerr"></p><button class="btn pri" type="submit">Gönder</button></form>`}
+  <p class="err" id="uerr"></p><button class="btn pri" type="submit">Paylaş</button></form>`}
 function editForm(){const pr=myProf||{};$('pform').innerHTML=`<form class="fm" id="edf"><h3>Profili düzenle</h3>
+  <label class="fpick"><input name="a" type="file" accept="image/jpeg,image/png,image/webp"><span>${I.plus}Profil fotoğrafını değiştir</span></label>
   <input name="d" placeholder="Görünen ad" maxlength="50" value="${esc(pr.display_name||'')}">
   <textarea name="b" placeholder="Hakkında" maxlength="160">${esc(pr.bio||'')}</textarea>
   <p class="err" id="eerr"></p><button class="btn pri" type="submit">Kaydet</button></form>`}
-$('pProf').addEventListener('click',async e=>{
+function openUp(){if(!sb){toast('Bağlantı yok');return}if(!me){other=null;show('pProf');toast('Paylaşmak için önce giriş yap');return}$('upm').classList.add('on');upForm($('upb'))}
+function closeUp(){$('upm').classList.remove('on');$('upb').innerHTML=''}
+document.addEventListener('click',async e=>{
+  if(!e.target.closest('#pProf,#upm'))return;
+  if(e.target.id==='upm'){closeUp();return}
   const pm=e.target.closest('[data-pm]');if(pm){e.preventDefault();pmode=pm.dataset.pm;renderProf();return}
-  const uk=e.target.closest('[data-uk]');if(uk){upKind=uk.dataset.uk;upForm();return}
-  const d=e.target.closest('[data-del]');if(d){if(!confirm('Bu gönderi silinsin mi?'))return;if(d.dataset.sp)await sb.storage.from('uploads').remove([d.dataset.sp]);await sb.from('submissions').delete().eq('id',d.dataset.del);toast('Silindi');renderProf();return}
+  const pt=e.target.closest('[data-pt]');if(pt){ptab=pt.dataset.pt;renderProf();return}
+  const uk=e.target.closest('[data-uk]');if(uk){upKind=uk.dataset.uk;upForm(uk.closest('#upb,#pform'));return}
+  const d=e.target.closest('[data-del]');if(d){e.stopPropagation();if(!confirm('Bu gönderi silinsin mi?'))return;if(d.dataset.sp)await sb.storage.from('uploads').remove([d.dataset.sp]);await sb.from('submissions').delete().eq('id',d.dataset.del);toast('Silindi');renderProf();return}
+  const sp=e.target.closest('[data-st]');if(sp){toast(sp.dataset.st==='pending'?'İnceleniyor, onaylanınca akışa düşer':'Reddedildi'+(sp.dataset.rs?': '+sp.dataset.rs:''));return}
   const a=e.target.closest('[data-pa]');if(!a)return;const k=a.dataset.pa;
   if(k==='google'){const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)toast('Google girişi şu an kapalı');return}
-  if(k==='up')upForm();else if(k==='edit')editForm();else if(k==='out'){await sb.auth.signOut();me=null;renderProf()}else if(k==='back'){other=null;renderProf()}
+  if(k==='up')openUp();else if(k==='close')closeUp();else if(k==='edit')editForm();
+  else if(k==='menu'){const f=$('pform');f.innerHTML=f.innerHTML?'':`<div class="fm"><button class="btn" data-pa="out">Çıkış yap</button><a class="btn" href="gizlilik.html" style="text-decoration:none;color:inherit">Gizlilik</a></div>`}
+  else if(k==='share'){const u=a.dataset.un||myProf?.username;const link=location.origin+location.pathname+'?u='+encodeURIComponent(u);try{if(navigator.share)await navigator.share({title:'Öz',url:link});else{await navigator.clipboard.writeText(link);toast('Profil linki kopyalandı')}}catch(err){}}
+  else if(k==='out'){await sb.auth.signOut();me=null;renderProf()}else if(k==='back'){other=null;renderProf()}
 });
-$('pProf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,fd=new FormData(f),btn=f.querySelector('[type=submit]');btn.disabled=true;
+document.addEventListener('submit',async e=>{if(!e.target.closest('#pProf,#upm'))return;e.preventDefault();const f=e.target,fd=new FormData(f),btn=f.querySelector('[type=submit]');btn.disabled=true;
   try{
   if(f.id==='authf'){const em=fd.get('e').trim(),pw=fd.get('p');const er=$('aerr');er.textContent='';
     if(pmode==='signup'){const u=fd.get('u').trim().toLowerCase();
@@ -440,14 +496,16 @@ $('pProf').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
       if(!data.session){er.className='';er.textContent='Onay e-postası gönderildi. E-postandaki linke tıklayıp giriş yap.';return}
     }else{const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error){er.textContent='E-posta veya şifre hatalı.';return}}
     await loadMe();renderProf();return}
-  if(f.id==='edf'){const{error}=await sb.from('profiles').update({display_name:fd.get('d').trim()||null,bio:fd.get('b').trim()||null}).eq('id',me.id);if(error){$('eerr').textContent='Kaydedilemedi.';return}await loadMe();toast('Profil güncellendi');renderProf();return}
-  if(f.id==='upf'){const er=$('uerr');er.textContent='';const row={user_id:me.id,kind:upKind,title:fd.get('t').trim(),category:fd.get('c'),note:fd.get('n').trim()||null};
+  if(f.id==='edf'){const up={display_name:fd.get('d').trim()||null,bio:fd.get('b').trim()||null};const av=fd.get('a');
+    if(av&&av.size){if(av.size>5*1024*1024){$('eerr').textContent='Fotoğraf 5 MB’den büyük.';return}const path=`${me.id}/avatar-${Date.now()}.${(av.type.split('/')[1]||'jpg')}`;const{error:ae}=await sb.storage.from('uploads').upload(path,av,{contentType:av.type});if(ae){$('eerr').textContent='Fotoğraf yüklenemedi.';return}up.avatar_url=fileUrl(path)}
+    const{error}=await sb.from('profiles').update(up).eq('id',me.id);if(error){$('eerr').textContent='Kaydedilemedi.';return}await loadMe();toast('Profil güncellendi');renderProf();return}
+  if(f.id==='upf'){const er=f.querySelector('#uerr');er.textContent='';const row={user_id:me.id,kind:upKind,title:fd.get('t').trim(),category:fd.get('c'),note:fd.get('n').trim()||null};
     if(upKind==='link'){const u=fd.get('url').trim();const e2=embed({url:u});if(!e2){er.textContent='Bu link desteklenmiyor. YouTube, TikTok, Instagram veya X linki yapıştır.';return}row.url=u;row.platform=PN[e2.k]}
     else{const file=fd.get('f');if(!file||!file.size){er.textContent='Bir video seç.';return}if(file.size>50*1024*1024){er.textContent='Dosya 50 MB’den büyük.';return}
       btn.textContent='Yükleniyor…';const ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'');const path=`${me.id}/${Date.now()}.${ext}`;
       const{error:ue}=await sb.storage.from('uploads').upload(path,file,{contentType:file.type||'video/mp4'});if(ue){er.textContent='Yüklenemedi: '+ue.message;return}row.storage_path=path;row.platform='Öz'}
     const{error}=await sb.from('submissions').insert(row);if(error){er.textContent='Gönderilemedi: '+error.message;return}
-    toast('Gönderildi, incelemeye alındı');renderProf();return}
+    toast('Paylaşıldı, incelemeye alındı');if(f.closest('#upm'))closeUp();if(view==='pProf'){ptab='g';renderProf()}return}
   }finally{btn.disabled=false}
 });
 feed.addEventListener('click',e=>{const w=e.target.closest('.who[data-u]');if(!w)return;e.stopPropagation();other=w.dataset.u;show('pProf')},true);
@@ -468,7 +526,7 @@ Promise.all([fetch('videos.json?t='+Date.now()).then(r=>r.json()),userVids()]).t
   st.order={ids:vids.map(v=>v.id),ts:recent?st.order.ts:now};keep();
   // kaldığın yerden devam (3 saat içinde)
   if(st.pos&&now-st.pos.ts<3*36e5&&vids.some(v=>v.id===st.pos.id)){focusId=st.pos.id;focusSeek=st.pos.t>3?st.pos.t-1:0}
-  show(__oauth?'pProf':'feed');
+  show(__oauth||__u?'pProf':'feed');
   // uygulamaya geri dönünce aktif videoyu sürdür
   document.addEventListener('visibilitychange',()=>{if(document.hidden){const c=cards[act];if(c){st.pos={id:c.dataset.id,t:c._t||0,ts:Date.now()};if(st.order)st.order.ts=Date.now();keep()}}else if(view==='feed'){const c=cards[act];if(c)setTimeout(()=>ctl(c,'play'),300)}});
 }).catch(()=>{feed.innerHTML='<div class="empty"><div><h2>Liste yüklenemedi</h2>Biraz sonra yeniden dene.</div></div>'});
