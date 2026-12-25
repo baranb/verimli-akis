@@ -52,14 +52,15 @@ a{color:inherit}
 .tk .clip iframe{position:absolute;left:0;top:0;height:100%;width:117.7%}
 .g .clip{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;overflow:hidden;background:#000}
 .g .clip iframe{position:absolute;left:50%;top:-54px;width:142.3%;height:calc(100% + 54px + 320px);transform:translateX(-50%)}
-.ph{color:var(--mut);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.v{background:#000 var(--po,none) center/contain no-repeat}
+.ph{position:absolute;inset:0;justify-content:center;background:var(--po,none) center/cover no-repeat;color:var(--mut);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .ph i{width:38px;height:38px;border-radius:50%;border:3px solid #ffffff1a;border-top-color:var(--a1);animation:sp .9s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
 /* dokunma katmanı + durdurma ekranı */
 .shield{position:absolute;inset:0;bottom:var(--nb);z-index:1;display:grid;place-items:center}
 .shield.p{background:#060d18f0}
-.shield.w{background:#000}
+.shield.w{background:#000 var(--po,none) center/cover no-repeat}
 .shield.w::after{content:"";width:38px;height:38px;border-radius:50%;border:3px solid #ffffff1a;border-top-color:var(--a1);animation:sp .9s linear infinite}
 .shield.p::after{content:"";width:76px;height:76px;border-radius:50%;background:var(--acc) ;box-shadow:0 0 40px #4ef0af55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'%3E%3Ccircle cx='38' cy='38' r='38'/%3E%3C/svg%3E");}
 .shield.p::before{content:"";position:absolute;width:0;height:0;border-left:24px solid #041322;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:8px;z-index:1}
@@ -271,7 +272,8 @@ function chips(){
 
 function card(v){
   const e=embed(v),k=e?e.k:pk(v),ok=/^https:\/\//.test(v.url||'');
-  return `<section class="c ${st.seen[v.id]?'seenc':''}" data-id="${esc(v.id)}" data-src="${e&&e.src?esc(e.src):''}" data-k="${k}">
+  const po=thumbUrl(v);
+  return `<section class="c ${st.seen[v.id]?'seenc':''}"${po?` style="--po:url('${esc(po)}')"`:''} data-id="${esc(v.id)}" data-src="${e&&e.src?esc(e.src):''}" data-k="${k}">
   ${k==='f'?`<div class="v t fv"><video src="${esc(v.file)}" playsinline loop muted preload="metadata" controls></video></div>`:`<div class="v ${e&&e.k==='ig'?'g':e&&e.k==='tt'?'tk':e&&e.tall?'t':'w'}"><div class="ph">${e?'<i></i>':'Burada oynatılamıyor'}</div></div>`}
   <div class="side">
     <button data-a="save" class="${st.saved[v.id]?'on':''}" aria-label="Kaydet">${I.save}<span>${st.saved[v.id]?'Kayıtlı':'Kaydet'}</span></button>
@@ -346,8 +348,8 @@ function activate(i){if(i===act||!cards[i])return;
     const prev=act;act=i;
     cards.forEach((c,j)=>{const box=c.querySelector('.v');let f=box.querySelector('iframe');
       if(j===prev&&f){ if(c.dataset.k!=='tt')ctl(c,'pause');box.innerHTML='<div class="ph"><i></i></div>';f=null;delete c.dataset.ready }
-      const isTT=c.dataset.k==='tt'||c.dataset.k==='yt';if(isTT&&j!==i&&j!==i+1){if(f&&j!==prev){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}return}
-      if(Math.abs(j-i)<=1&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:box.classList.contains('tk')?`<div class="clip">${fr}</div><div class="shield w"></div>`:fr+(isTT?'<div class="shield"></div>':'');f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='tt'){setTimeout(()=>{if(c.querySelector('.shield.w')&&cards[act]===c)ctl(c,'play')},3500);setTimeout(()=>{const sw=c.querySelector('.shield.w');if(sw&&cards[act]===c){sw.classList.remove('w');sw.classList.add('p');c._paused=true}},6000)}if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c&&!c._paused)ctl(c,'play')},t))})}}
+      const isTT=c.dataset.k==='tt'||c.dataset.k==='yt';if(isTT&&j!==i&&j!==i+1&&j!==i+2){if(f&&j!==prev){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}return}
+      if((Math.abs(j-i)<=1||(isTT&&j===i+2))&&c.dataset.src){if(!f){const fr=`<iframe src="${c.dataset.src}${isTT?'&autoplay=1':''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;box.innerHTML=box.classList.contains('g')?`<div class="clip">${fr}</div>`:box.classList.contains('tk')?`<div class="clip">${fr}</div><div class="shield w"></div>`:fr+(isTT?'<div class="shield"></div>':'');f=box.querySelector('iframe');f.addEventListener('load',()=>{c.dataset.ready=1;if(c.dataset.k==='tt'){setTimeout(()=>{if(c.querySelector('.shield.w')&&cards[act]===c)ctl(c,'play')},3500);setTimeout(()=>{const sw=c.querySelector('.shield.w');if(sw&&cards[act]===c){sw.classList.remove('w');sw.classList.add('p');c._paused=true}},6000)}if(c.dataset.k==='yt')f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*');if(cards[act]===c)[300,1200,2500].forEach(t=>setTimeout(()=>{if(cards[act]===c&&!c._paused)ctl(c,'play')},t))})}}
       else if(f&&Math.abs(j-i)>2){box.innerHTML='<div class="ph"><i></i></div>';delete c.dataset.ready}});
     const cur=cards[i];cur._paused=false;cur.querySelector('.shield')?.classList.remove('p');if(cur.dataset.k==='tt'){const sw=cur.querySelector('.shield');if(sw&&!cur._paused){cur._wT=cur._t||0;sw.classList.add('w');setTimeout(()=>{if(sw.classList.contains('w')&&cards[act]===cur){sw.classList.remove('w');sw.classList.add('p');cur._paused=true}},6000)}}
     [0,700,1600,3000,5000].forEach(t=>setTimeout(()=>{if(cards[act]===cur&&!cur._paused)ctl(cur,'play')},t));
