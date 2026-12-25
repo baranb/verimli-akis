@@ -153,7 +153,8 @@ a{color:inherit}
 .v.fv video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .av.f{background:var(--acc);color:#041322}
 .ph.up{display:grid;place-items:center;color:var(--mut)}
-#nav button{min-width:0}
+#nav button{min-width:0;flex:1}
+#nav{justify-content:space-between}
 @media (display-mode:standalone){html,body{height:100lvh}#feed,.page{bottom:auto;height:100lvh}#nav{bottom:auto;top:calc(100lvh - var(--nb))}}
 
 .navup span{display:grid;place-items:center;width:46px;height:32px;border-radius:11px;background:var(--acc);color:#041322;margin-top:4px}
@@ -206,7 +207,6 @@ a{color:inherit}
   <button data-v="pSearch" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Ara</button>
   <button data-v="up" class="navup" aria-label="Video paylaş"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
   <button data-v="pKan" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="18" cy="9" r="3"/><path d="M18 15c2.5 0 4 1.5 4 4"/></svg>Kanallar</button>
-  <button data-v="pSaved" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Kayıtlı</button>
   <button data-v="pProf" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Profil</button>
 </nav>
 <div id="upm"><div class="sheet"><div class="grab"></div><button class="sx" data-pa="close" aria-label="Kapat">✕</button><div id="upb"></div></div></div>
@@ -422,6 +422,7 @@ async function renderProf(){const el=$('prof');
     <input name="p" type="password" placeholder="Şifre (en az 6 karakter)" minlength="6" autocomplete="${pmode==='login'?'current-password':'new-password'}" required>
     <p class="err" id="aerr"></p>
     <button class="btn pri" type="submit">${pmode==='login'?'Giriş yap':'Kayıt ol'}</button>
+    <button type="button" class="btn" data-pa="saved">Kaydettiğin videolar</button>
     <p style="text-align:center">${pmode==='login'?'Hesabın yok mu? <a href="#" class="lnk" data-pm="signup">Kayıt ol</a>':'Hesabın var mı? <a href="#" class="lnk" data-pm="login">Giriş yap</a>'}</p></form>`;return}
   const pr=myProf||{username:'?'};
   const{data:mine}=await sb.from('submissions').select('*').eq('user_id',me.id).order('created_at',{ascending:false});
@@ -481,6 +482,7 @@ document.addEventListener('click',async e=>{
   const sp=e.target.closest('[data-st]');if(sp){toast(sp.dataset.st==='pending'?'İnceleniyor, onaylanınca akışa düşer':'Reddedildi'+(sp.dataset.rs?': '+sp.dataset.rs:''));return}
   const a=e.target.closest('[data-pa]');if(!a)return;const k=a.dataset.pa;
   if(k==='google'){const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)toast('Google girişi şu an kapalı');return}
+  if(k==='saved'){show('pSaved');return}
   if(k==='up')openUp();else if(k==='close')closeUp();else if(k==='edit')editForm();
   else if(k==='menu'){const f=$('pform');f.innerHTML=f.innerHTML?'':`<div class="fm"><button class="btn" data-pa="out">Çıkış yap</button><a class="btn" href="gizlilik.html" style="text-decoration:none;color:inherit">Gizlilik</a></div>`}
   else if(k==='share'){const u=a.dataset.un||myProf?.username;const link=location.origin+location.pathname+'?u='+encodeURIComponent(u);try{if(navigator.share)await navigator.share({title:'Öz',url:link});else{await navigator.clipboard.writeText(link);toast('Profil linki kopyalandı')}}catch(err){}}
