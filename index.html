@@ -338,7 +338,7 @@ function renderFeed(){
   windowAt(start);if(sk&&cards[start])cards[start]._seek=sk;
   feed.scrollTop=start*H;activate(start);
 }
-function place(el,j){el.style.cssText=`position:absolute;left:0;right:0;top:${j*H}px;height:${H}px`}
+function place(el,j){Object.assign(el.style,{position:'absolute',left:'0',right:'0',top:j*H+'px',height:H+'px'})}
 function windowAt(i){const tr=$('track');if(!tr)return;
   for(let j=Math.max(0,i-W);j<=Math.min(list.length-1,i+W);j++){if(!cards[j]){const t=document.createElement('div');t.innerHTML=card(list[j]);const el=t.firstElementChild;place(el,j);tr.appendChild(el);cards[j]=el}}
   cards.forEach((el,j)=>{if(el&&Math.abs(j-i)>W){el.remove();delete cards[j]}});
