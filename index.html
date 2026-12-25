@@ -12,7 +12,10 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=4">
 <link rel="icon" href="icon-192.png?v=4">
 <meta name="apple-mobile-web-app-title" content="Öz">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://www.tiktok.com"><link rel="preconnect" href="https://www.instagram.com">
+<link rel="preconnect" href="https://piwxceqzkxtygrolmqsf.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://i.ytimg.com">
+<link rel="preload" href="videos.json" as="fetch" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--sb:max(4px,calc(env(safe-area-inset-bottom) - 16px));--nb:calc(52px + var(--sb));--bg:#060d18;--panel:#0d1a2b;--line:#ffffff14;--ink:#f3f7fb;--mut:#93a4b8;--a1:#4ef0af;--a2:#1593eb;--acc:linear-gradient(135deg,var(--a1),var(--a2));--glass:#0a1626b8}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -188,7 +191,6 @@ a{color:inherit}
 .tile.im small,.tile.im b{z-index:2;text-shadow:0 1px 3px #000}
 .tile.im b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <main id="feed"><div class="empty"><div><h2>Öz</h2>Yükleniyor…</div></div></main>
@@ -404,22 +406,22 @@ addEventListener('keydown',e=>{if(view!=='feed'||e.target.tagName==='INPUT')retu
 
 // ---- Profiller ve video yükleme (Supabase) ----
 const SB_URL='https://piwxceqzkxtygrolmqsf.supabase.co',SB_KEY='sb_publishable_9IQU-JnyLCGDGwSdcjI4bQ_eOE9FzjS';
-const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+let sb=null;const sbReady=new Promise(res=>{const go=()=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';sc.async=true;sc.onload=()=>{try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}res(sb)};sc.onerror=()=>res(null);document.head.appendChild(sc)};setTimeout(go,300)});
 const CATS=['İş & girişim','AI & teknoloji','Tarih & bilim','Üretim & kendin yap','Kripto & finans','İçerik üretimi','Genel kültür'];
 const fileUrl=p=>`${SB_URL}/storage/v1/object/public/uploads/${p}`;
 const subToVid=s=>({id:'u-'+s.id,title:s.title,category:s.category||'',why:s.note||'',date:(s.created_at||'').slice(0,10),
   url:s.kind==='link'?s.url:'',file:s.kind==='file'?fileUrl(s.storage_path):null,platform:s.platform||'Öz',
   creator:s.profiles?'@'+s.profiles.username:'Öz',uname:s.profiles?.username||''});
-async function userVids(){if(!sb)return[];try{const{data,error}=await sb.from('submissions').select('*,profiles(username,display_name)').eq('status','approved').order('created_at',{ascending:false}).limit(300);if(error)throw error;return(data||[]).map(subToVid)}catch(e){return[]}}
+async function userVids(){if(!await sbReady)return[];try{const{data,error}=await sb.from('submissions').select('*,profiles(username,display_name)').eq('status','approved').order('created_at',{ascending:false}).limit(300);if(error)throw error;return(data||[]).map(subToVid)}catch(e){return[]}}
 let me=null,myProf=null,pmode='login',upKind='link',other=null;
 async function loadMe(){if(!sb)return;const{data}=await sb.auth.getSession();me=data.session?.user||null;myProf=null;if(me){const r=await sb.from('profiles').select('*').eq('id',me.id).maybeSingle();myProf=r.data}}
-loadMe();
 const __u=new URLSearchParams(location.search).get('u');if(__u)other=__u;
 const __oauth=/access_token=|code=/.test(location.hash+location.search);
-if(sb)sb.auth.onAuthStateChange(async(ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'){await loadMe();if(ev==='SIGNED_IN'&&__oauth&&view!=='pProf'){history.replaceState(null,'',location.pathname);show('pProf')}else if(view==='pProf')renderProf()}});
+sbReady.then(c=>{if(!c)return;loadMe().then(()=>{if(view==='pProf')renderProf()});c.auth.onAuthStateChange(async(ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'){await loadMe();if(ev==='SIGNED_IN'&&__oauth&&view!=='pProf'){history.replaceState(null,'',location.pathname);show('pProf')}else if(view==='pProf')renderProf()}})});
 const catOpts=()=>CATS.map(c=>`<option>${esc(c)}</option>`).join('');
 const stTxt={pending:'İnceleniyor',approved:'Yayında',rejected:'Reddedildi'};
 async function renderProf(){const el=$('prof');
+  if(!sb){el.innerHTML='<h1>Profil</h1><p style="color:var(--mut)">Yükleniyor…</p>';await sbReady}
   if(!sb){el.innerHTML='<h1>Profil</h1><p style="color:var(--mut)">Bağlantı kurulamadı, internetini kontrol et.</p>';return}
   if(other)return renderOther(other);
   if(!me){el.innerHTML=`<h1>Profil</h1><form class="fm" id="authf">
@@ -480,7 +482,7 @@ function editForm(){const pr=myProf||{};$('pform').innerHTML=`<form class="fm" i
   <input name="d" placeholder="Görünen ad" maxlength="50" value="${esc(pr.display_name||'')}">
   <textarea name="b" placeholder="Hakkında" maxlength="160">${esc(pr.bio||'')}</textarea>
   <p class="err" id="eerr"></p><button class="btn pri" type="submit">Kaydet</button></form>`}
-function openUp(){if(!sb){toast('Bağlantı yok');return}if(!me){other=null;show('pProf');toast('Paylaşmak için önce giriş yap');return}$('upm').classList.add('on');upForm($('upb'))}
+async function openUp(){if(!sb)await sbReady;if(!sb){toast('Bağlantı yok');return}if(!me){other=null;show('pProf');toast('Paylaşmak için önce giriş yap');return}$('upm').classList.add('on');upForm($('upb'))}
 function closeUp(){$('upm').classList.remove('on');$('upb').innerHTML=''}
 document.addEventListener('click',async e=>{
   if(!e.target.closest('#pProf,#upm'))return;
@@ -522,9 +524,9 @@ document.addEventListener('submit',async e=>{if(!e.target.closest('#pProf,#upm')
 });
 feed.addEventListener('click',e=>{const w=e.target.closest('.who[data-u]');if(!w)return;e.stopPropagation();other=w.dataset.u;show('pProf')},true);
 
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=2',{updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3',{updateViaCache:'none'}).catch(()=>{});
 fetch('creators.json?t='+Date.now()).then(r=>r.json()).then(d=>{chans=d;if(view==='pKan')renderKan()}).catch(()=>{});
-Promise.all([fetch('videos.json?t='+Date.now()).then(r=>r.json()),userVids()]).then(([d,uv])=>{if(uv.length)d=[...(Array.isArray(d)?d:d.videos||[]),...uv];
+fetch('videos.json').then(r=>r.json()).then(d=>{
   // Her açılışta karıştır: hiç gösterilmemişler önce, yeni tarihliler biraz öne; daha önce görülenler sona
   const now=Date.now(),sh=st.shown||{};
   const score=v=>{const age=v.date?Math.max(0,(now-new Date(v.date+'T12:00').getTime())/864e5):30;
@@ -539,6 +541,8 @@ Promise.all([fetch('videos.json?t='+Date.now()).then(r=>r.json()),userVids()]).t
   // kaldığın yerden devam (3 saat içinde)
   if(st.pos&&now-st.pos.ts<3*36e5&&vids.some(v=>v.id===st.pos.id)){focusId=st.pos.id;focusSeek=st.pos.t>3?st.pos.t-1:0}
   show(__oauth||__u?'pProf':'feed');
+  // kullanıcı videoları arka planda gelsin, akışı bekletmesin
+  userVids().then(uv=>{if(!uv.length)return;const ids=new Set(vids.map(v=>v.id));for(const v of uv)if(!ids.has(v.id))vids.splice(Math.min(vids.length,Math.max(0,act)+3+Math.floor(Math.random()*20)),0,v)});
   // uygulamaya geri dönünce aktif videoyu sürdür
   document.addEventListener('visibilitychange',()=>{if(document.hidden){const c=cards[act];if(c){st.pos={id:c.dataset.id,t:c._t||0,ts:Date.now()};if(st.order)st.order.ts=Date.now();keep()}}else if(view==='feed'){const c=cards[act];if(c)setTimeout(()=>ctl(c,'play'),300)}});
 }).catch(()=>{feed.innerHTML='<div class="empty"><div><h2>Liste yüklenemedi</h2>Biraz sonra yeniden dene.</div></div>'});
