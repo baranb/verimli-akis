@@ -182,6 +182,11 @@ a{color:inherit}
 #upm .fm{background:none;border:0;padding:6px 2px;margin:0}
 .grab{width:40px;height:5px;border-radius:5px;background:#ffffff33;margin:0 auto 6px}.sx{position:absolute;right:12px;top:10px;width:30px;height:30px;color:var(--mut);font-size:18px}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tile small,.tile b{position:relative;z-index:1}
+.tile.im{justify-content:space-between}.tile.im::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0000 35%,#0000 50%,#000c);pointer-events:none}
+.tile.im small,.tile.im b{z-index:2;text-shadow:0 1px 3px #000}
+.tile.im b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -347,7 +352,12 @@ addEventListener('resize',()=>{if(view!=='feed'||!list.length)return;const i=Mat
 
 
 const CC={'İş & girişim':['#f59e0b','#ef4444'],'AI & teknoloji':['#8b5cf6','#3b82f6'],'Tarih & bilim':['#14b8a6','#0ea5e9'],'Üretim & kendin yap':['#f97316','#e11d48'],'Kripto & finans':['#22c55e','#0f766e'],'İçerik üretimi':['#ec4899','#8b5cf6'],'Genel kültür':['#06b6d4','#6366f1']};
-function tile(v){const k=pk(v),g=CC[v.category]||['#4ef0af','#1593eb'];return `<button class="tile" style="background:linear-gradient(150deg,${g[0]},${g[1]})" data-go="${esc(v.id)}"><small>${esc(PN[k]||v.platform)}${v.category?' · '+esc(v.category):''}</small><b>${esc(v.title)}</b></button>`}
+function thumbUrl(v){const u=v.url||'';let m;if(v.file)return null;
+  if(m=ytId(u))return `https://i.ytimg.com/vi/${m}/hqdefault.jpg`;
+  if(m=u.match(/instagram\.com\/(?:[\w.]+\/)?(?:reel|reels|p|tv)\/([\w-]+)/))return `https://www.instagram.com/p/${m[1]}/media/?size=m`;
+  if(m=u.match(/tiktok\.com\/.*\/video\/(\d+)/))return `${SB_URL}/functions/v1/thumb?tt=${m[1]}`;
+  return null}
+function tile(v){const k=pk(v),g=CC[v.category]||['#4ef0af','#1593eb'],t=thumbUrl(v);return `<button class="tile${t||v.file?' im':''}" style="background:linear-gradient(150deg,${g[0]},${g[1]})" data-go="${esc(v.id)}">${t?`<img src="${esc(t)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode&&this.parentNode.classList.remove('im')">`:v.file?`<video src="${esc(v.file)}#t=0.5" muted playsinline preload="metadata"></video>`:''}<small>${esc(PN[k]||v.platform)}${v.category?' · '+esc(v.category):''}</small><b>${esc(v.title)}</b></button>`}
 function chRow(c){const k=ck(c);return `<div class="ch"><span class="av ${k}">${ini(c.name)}</span><div><b>${esc(c.name)}</b><span>${esc(c.platform)} · ${esc(c.category)}</span><span>${esc(c.why)}</span></div>${/^https:\/\//.test(c.url)?`<a href="${esc(c.url)}" target="_blank" rel="noopener">Git</a>`:''}</div>`}
 function renderSearch(){
   const cs=[...new Set(vids.map(v=>v.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
@@ -443,13 +453,13 @@ function profHead(pr,stats,mine){return `<div class="ptop"><span></span><b>@${es
 const ytId=u=>(String(u||'').match(/(?:youtube\.com\/(?:shorts\/|watch\?(?:.*&)?v=|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/)||[])[1];
 function thumbInner(x){const g=CC[x.category]||['#4ef0af','#1593eb'];
   if(x.kind==='file'&&x.storage_path)return `<video src="${esc(fileUrl(x.storage_path))}#t=0.5" muted playsinline preload="metadata"></video>`;
-  const y=ytId(x.url);if(y)return `<img src="https://i.ytimg.com/vi/${y}/hqdefault.jpg" alt="" loading="lazy">`;
+  const tu=thumbUrl({url:x.url});if(tu)return `<img src="${esc(tu)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
   return `<div class="tg" style="background:linear-gradient(150deg,${g[0]},${g[1]})"><small>${esc(x.platform||'')}</small><b>${esc(x.title)}</b></div>`}
 function thumb(x,mine){const ap=x.status==='approved';
   return `<div class="pt" ${ap?`data-go="u-${x.id}"`:`data-st="${x.status}" data-rs="${esc(x.reason||'')}"`}>${thumbInner(x)}
    ${!ap?`<span class="pb ${x.status}">${stTxt[x.status]}</span>`:''}${mine?`<button class="pdel" data-del="${x.id}" data-sp="${esc(x.storage_path||'')}" aria-label="Sil">×</button>`:''}<i class="ptt">${esc(x.title)}</i></div>`}
-function thumbV(v){const y=ytId(v.url),g=CC[v.category]||['#4ef0af','#1593eb'];
-  return `<div class="pt" data-go="${esc(v.id)}">${v.file?`<video src="${esc(v.file)}#t=0.5" muted playsinline preload="metadata"></video>`:y?`<img src="https://i.ytimg.com/vi/${y}/hqdefault.jpg" alt="" loading="lazy">`:`<div class="tg" style="background:linear-gradient(150deg,${g[0]},${g[1]})"><small>${esc(PN[pk(v)]||v.platform||'')}</small><b>${esc(v.title)}</b></div>`}<i class="ptt">${esc(v.title)}</i></div>`}
+function thumbV(v){const tu=thumbUrl(v),g=CC[v.category]||['#4ef0af','#1593eb'];
+  return `<div class="pt" data-go="${esc(v.id)}">${v.file?`<video src="${esc(v.file)}#t=0.5" muted playsinline preload="metadata"></video>`:tu?`<img src="${esc(tu)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="tg" style="background:linear-gradient(150deg,${g[0]},${g[1]})"><small>${esc(PN[pk(v)]||v.platform||'')}</small><b>${esc(v.title)}</b></div>`}<i class="ptt">${esc(v.title)}</i></div>`}
 async function renderOther(u){const el=$('prof');
   const{data:pr}=await sb.from('profiles').select('*').eq('username',u).maybeSingle();
   if(!pr){el.innerHTML='<h1>Profil bulunamadı</h1><button class="btn" data-pa="back">Geri</button>';return}
