@@ -296,7 +296,7 @@ addEventListener('message',e=>{let d=e.data;if(typeof d==='string'){try{d=JSON.p
   let t=null,du=null;
   if(d.event==='infoDelivery'&&d.info){if(typeof d.info.currentTime==='number')t=d.info.currentTime;if(typeof d.info.duration==='number')du=d.info.duration}
   if(d['x-tiktok-player']&&d.type==='onCurrentTime'&&d.value){t=d.value.currentTime;du=d.value.duration}
-  if(t!==null){if(du)c._du=du;c._t=t;drawBar(c);savePos(c);if(t>(c._wT||0)+0.05&&cards[act]===c){const sw=c.querySelector('.shield.w');if(sw)sw.classList.remove('w')}}
+  if(t!==null){if(du)c._du=du;if(t!==c._t)c._tt=Date.now();c._t=t;drawBar(c);savePos(c);if(t>(c._wT||0)+0.05&&cards[act]===c){const sw=c.querySelector('.shield.w');if(sw)sw.classList.remove('w')}}
   const ready=(d['x-tiktok-player']&&d.type==='onPlayerReady')||d.event==='onReady'||(d.event==='initialDelivery');if(!ready||c.dataset.ready==='2')return;
   c.dataset.ready='2';if(cards[act]===c){ctl(c,'play');if(c._seek){const s0=c._seek;c._seek=0;setTimeout(()=>seek(c,s0),400)}}else ctl(c,'pause')});
 function drawBar(c){const b=c.querySelector('.bar');if(!b||!c._du)return;b.classList.add('on');if(b.classList.contains('drag'))return;const p=Math.min(100,c._t/c._du*100);b.querySelector('i').style.width=p+'%';b.querySelector('b').style.left=p+'%'}
@@ -313,10 +313,11 @@ function ctl(c,cmd,direct){const f=c.querySelector('iframe');if(!f||!f.contentWi
   const yt=(func)=>f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:[]}),'*');
   const tt=(type)=>f.contentWindow.postMessage({type,'x-tiktok-player':true},'*');
   const send=k==='yt'?yt:tt;const P=k==='yt'?'playVideo':'play',Pa=k==='yt'?'pauseVideo':'pause';
-  if(cmd==='play'&&direct){send(P)}else if(cmd==='play'){send('mute');send(P);
+  const playing=Date.now()-(c._tt||0)<1200;
+  if(cmd==='play'&&direct){send(P)}else if(cmd==='play'&&playing){}else if(cmd==='play'&&snd&&c._unm){send(P)}else if(cmd==='play'){send('mute');c._unm=false;send(P);
     // telefon sesli başlatmayı engelleyebilir: önce sessiz başlat, ses açıksa sonra aç; video takılırsa sessize geri dön
-    if(snd){clearTimeout(c._ut);c._ut=setTimeout(()=>{if(cards[act]!==c||c._paused)return;const t0=c._t||0;send('unMute');setTimeout(()=>{if(cards[act]===c&&!c._paused&&(c._t||0)<=t0+0.2){send('mute');send(P)}},2500)},sndOK?150:900)}}
-  else if(cmd==='pause')send(Pa);else send(cmd)
+    if(snd){clearTimeout(c._ut);c._ut=setTimeout(()=>{if(cards[act]!==c||c._paused)return;const t0=c._t||0;send('unMute');c._unm=true;setTimeout(()=>{if(cards[act]===c&&!c._paused&&(c._t||0)<=t0+0.2){send('mute');c._unm=false;send(P)}},2500)},sndOK?150:900)}}
+  else if(cmd==='pause')send(Pa);else{if(cmd==='unMute')c._unm=true;if(cmd==='mute')c._unm=false;send(cmd)}
 }
 // Sanal akış: oyunlardaki gibi sadece bulunduğun videonun çevresi (±3 kart) çizilir, gerisi hafızada tutulmaz
 let list=[],H=0,scT;const W=3;
