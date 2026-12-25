@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Öz">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--sb:max(6px,calc(env(safe-area-inset-bottom) - 12px));--nb:calc(54px + var(--sb));--bg:#060d18;--panel:#0d1a2b;--line:#ffffff14;--ink:#f3f7fb;--mut:#93a4b8;--a1:#4ef0af;--a2:#1593eb;--acc:linear-gradient(135deg,var(--a1),var(--a2));--glass:#0a1626b8}
+:root{--sb:max(4px,calc(env(safe-area-inset-bottom) - 16px));--nb:calc(52px + var(--sb));--bg:#060d18;--panel:#0d1a2b;--line:#ffffff14;--ink:#f3f7fb;--mut:#93a4b8;--a1:#4ef0af;--a2:#1593eb;--acc:linear-gradient(135deg,var(--a1),var(--a2));--glass:#0a1626b8}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans",Inter,system-ui,-apple-system,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -154,6 +154,7 @@ a{color:inherit}
 .av.f{background:var(--acc);color:#041322}
 .ph.up{display:grid;place-items:center;color:var(--mut)}
 #nav button{min-width:0}
+@media (display-mode:standalone){html,body{height:100lvh}#feed,.page{bottom:auto;height:100lvh}#nav{bottom:auto;top:calc(100lvh - var(--nb))}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
