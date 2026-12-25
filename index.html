@@ -190,6 +190,8 @@ a{color:inherit}
 .tile.im{justify-content:space-between}.tile.im::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0000 35%,#0000 50%,#000c);pointer-events:none}
 .tile.im small,.tile.im b{z-index:2;text-shadow:0 1px 3px #000}
 .tile.im b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tapsnd{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 96px);transform:translateX(-50%);z-index:4;display:none;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#060d18d9;border:1px solid #4ef0af80;color:var(--a1);font-weight:800;font-size:13.5px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tapsnd svg{width:18px;height:18px}.c.needsnd .tapsnd{display:flex}
 </style>
 </head>
 <body>
@@ -278,7 +280,7 @@ function card(v){
     ${k==='yt'||k==='tt'?`<button data-a="snd" aria-label="Ses">${snd?I.on:I.off}<span>${snd?'Ses açık':'Sessiz'}</span></button>`:''}
     ${ok?`<button data-a="copy" aria-label="Linki kopyala">${I.share}<span>Paylaş</span></button>`:''}
   </div>
-  ${k==='yt'||k==='tt'?'<div class="bar"><i></i><b></b><span></span></div>':''}
+  ${k==='yt'||k==='tt'?'<div class="bar"><i></i><b></b><span></span></div><button class="tapsnd" data-a="tapsnd">'+I.on+'Sesi açmak için dokun</button>':''}
   <div class="cap">
     <div class="who"${v.uname?` data-u="${esc(v.uname)}"`:''}><span class="av ${v.uname?'f':k}">${ini(v.creator||PN[k])}</span>${esc(v.creator||PN[k]||v.platform)}</div>
     <h2>${esc(v.title)}</h2>
@@ -297,6 +299,7 @@ addEventListener('message',e=>{let d=e.data;if(typeof d==='string'){try{d=JSON.p
   if(d.event==='infoDelivery'&&d.info){if(typeof d.info.currentTime==='number')t=d.info.currentTime;if(typeof d.info.duration==='number')du=d.info.duration}
   if(d['x-tiktok-player']&&d.type==='onCurrentTime'&&d.value){t=d.value.currentTime;du=d.value.duration}
   if(t!==null){if(du)c._du=du;if(t!==c._t)c._tt=Date.now();c._t=t;drawBar(c);savePos(c);if(t>(c._wT||0)+0.05&&cards[act]===c){const sw=c.querySelector('.shield.w');if(sw)sw.classList.remove('w')}}
+  if(d.event==='infoDelivery'&&d.info&&d.info.playerState===2&&c._unm&&cards[act]===c&&!c._paused){ctl(c,'mute');ctl(c,'play',true);c.classList.add('needsnd')}
   const ready=(d['x-tiktok-player']&&d.type==='onPlayerReady')||d.event==='onReady'||(d.event==='initialDelivery');if(!ready||c.dataset.ready==='2')return;
   c.dataset.ready='2';if(cards[act]===c){ctl(c,'play');if(c._seek){const s0=c._seek;c._seek=0;setTimeout(()=>seek(c,s0),400)}}else ctl(c,'pause')});
 function drawBar(c){const b=c.querySelector('.bar');if(!b||!c._du)return;b.classList.add('on');if(b.classList.contains('drag'))return;const p=Math.min(100,c._t/c._du*100);b.querySelector('i').style.width=p+'%';b.querySelector('b').style.left=p+'%'}
@@ -316,7 +319,7 @@ function ctl(c,cmd,direct){const f=c.querySelector('iframe');if(!f||!f.contentWi
   const playing=Date.now()-(c._tt||0)<1200;
   if(cmd==='play'&&direct){send(P)}else if(cmd==='play'&&playing){}else if(cmd==='play'&&snd&&c._unm){send(P)}else if(cmd==='play'){send('mute');c._unm=false;send(P);
     // telefon sesli başlatmayı engelleyebilir: önce sessiz başlat, ses açıksa sonra aç; video takılırsa sessize geri dön
-    if(snd){clearTimeout(c._ut);c._ut=setTimeout(()=>{if(cards[act]!==c||c._paused)return;const t0=c._t||0;send('unMute');c._unm=true;setTimeout(()=>{if(cards[act]===c&&!c._paused&&(c._t||0)<=t0+0.2){send('mute');c._unm=false;send(P)}},2500)},sndOK?150:900)}}
+    if(snd){clearTimeout(c._ut);c._ut=setTimeout(()=>{if(cards[act]!==c||c._paused)return;const t0=c._t||0;send('unMute');c._unm=true;setTimeout(()=>{if(c._unm&&(c._t||0)>t0+0.3)c.classList.remove('needsnd')},1500);setTimeout(()=>{if(cards[act]===c&&!c._paused&&(c._t||0)<=t0+0.2){send('mute');c._unm=false;send(P);c.classList.add('needsnd')}},1800)},sndOK?150:900)}}
   else if(cmd==='pause')send(Pa);else{if(cmd==='unMute')c._unm=true;if(cmd==='mute')c._unm=false;send(cmd)}
 }
 // Sanal akış: oyunlardaki gibi sadece bulunduğun videonun çevresi (±3 kart) çizilir, gerisi hafızada tutulmaz
@@ -393,9 +396,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!
 let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=norm(e.target.value.trim());renderSearch()},200)});
 
 feed.addEventListener('click',async e=>{
-  const sh=e.target.closest('.shield');if(sh){const c=sh.closest('.c');if(c._paused){const t0=c._t||0;ctl(c,'play');if(c.dataset.k==='tt'){sh.classList.add('w');setTimeout(()=>{if(sh.classList.contains('w')&&(c._t||0)<=t0+0.05){sh.classList.remove('w');sh.classList.add('p');c._paused=true}},5000)}}else{ctl(c,'pause');c._paused=true;sh.classList.add('p')}return}
+  const sh=e.target.closest('.shield');if(sh){const c=sh.closest('.c');if(c.classList.contains('needsnd')&&!c._paused){c.classList.remove('needsnd');clearTimeout(c._ut);ctl(c,'unMute');ctl(c,'play',true);return}if(c._paused){const t0=c._t||0;ctl(c,'play');if(c.dataset.k==='tt'){sh.classList.add('w');setTimeout(()=>{if(sh.classList.contains('w')&&(c._t||0)<=t0+0.05){sh.classList.remove('w');sh.classList.add('p');c._paused=true}},5000)}}else{ctl(c,'pause');c._paused=true;sh.classList.add('p')}return}
   const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.c'),id=c.dataset.id,a=b.dataset.a;
   if(a==='more'){b.classList.toggle('open');return}
+  if(a==='tapsnd'){c.classList.remove('needsnd');if(!snd){snd=true;feed.querySelectorAll('[data-a="snd"]').forEach(x=>x.innerHTML=I.on+'<span>Ses açık</span>')}clearTimeout(c._ut);ctl(c,'unMute');ctl(c,'play',true);sndOK=true;return}
   if(a==='snd'){snd=!snd;feed.querySelectorAll('[data-a="snd"]').forEach(x=>x.innerHTML=(snd?I.on:I.off)+`<span>${snd?'Ses açık':'Sessiz'}</span>`);clearTimeout(c._ut);if(snd){ctl(c,'unMute');ctl(c,'play',true);const t0=c._t||0;setTimeout(()=>{if((c._t||0)>t0+0.3)sndOK=true},1500)}else ctl(c,'mute');toast(snd?'Ses açıldı':'Ses kapatıldı');return}
   if(a==='copy'){const v=vids.find(x=>x.id===id);try{await navigator.clipboard.writeText(v.url);toast('Link kopyalandı')}catch(err){toast('Kopyalanamadı')}return}
   const k=a==='save'?'saved':'seen';if(st[k][id])delete st[k][id];else st[k][id]=1;keep();
