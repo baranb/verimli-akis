@@ -451,7 +451,7 @@ $('pProf').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
 });
 feed.addEventListener('click',e=>{const w=e.target.closest('.who[data-u]');if(!w)return;e.stopPropagation();other=w.dataset.u;show('pProf')},true);
 
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=2',{updateViaCache:'none'}).catch(()=>{});
 fetch('creators.json?t='+Date.now()).then(r=>r.json()).then(d=>{chans=d;if(view==='pKan')renderKan()}).catch(()=>{});
 Promise.all([fetch('videos.json?t='+Date.now()).then(r=>r.json()),userVids()]).then(([d,uv])=>{if(uv.length)d=[...(Array.isArray(d)?d:d.videos||[]),...uv];
   // Her açılışta karıştır: hiç gösterilmemişler önce, yeni tarihliler biraz öne; daha önce görülenler sona
