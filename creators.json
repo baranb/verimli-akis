@@ -257,5 +257,26 @@
   "url": "https://www.instagram.com/mekanik_studio/",
   "category": "Tarih & bilim",
   "why": "Motor parçalarını seri halinde animasyonla açıklıyor."
+ },
+ {
+  "name": "@bilimtarihiii",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/bilimtarihiii/",
+  "category": "Tarih & bilim",
+  "why": "Buluşların ve bilim insanlarının hikayelerini kısa anlatıyor."
+ },
+ {
+  "name": "@mhendisleyenler",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@mhendisleyenler",
+  "category": "Tarih & bilim",
+  "why": "Gündelik nesnelerin mühendisliğini sade anlatıyor."
+ },
+ {
+  "name": "@crypto_ghost_",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@crypto_ghost_",
+  "category": "Kripto & finans",
+  "why": "Kripto transfer güvenliğini spekülasyonsuz öğretiyor."
  }
 ]
