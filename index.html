@@ -228,6 +228,7 @@ const $=id=>document.getElementById(id);
 const feed=$('feed');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let st={seen:{},saved:{}};try{Object.assign(st,JSON.parse(localStorage.getItem('akis')||'{}'))}catch(e){}
+if(!st.wMig){st.w=Object.assign({},st.shown||{},st.w||{});st.wMig=1;try{localStorage.setItem('akis',JSON.stringify(st))}catch(e){}}
 if(st.w){const lim=Date.now()-60*864e5;for(const k in st.w)if(st.w[k]<lim)delete st.w[k]}
 const keep=()=>{try{localStorage.setItem('akis',JSON.stringify(st))}catch(e){}};
 let vids=[],chans=[],plat='',cat='',q='',scat='',kplat='',view='feed',focusId=null,focusSeek=0;
