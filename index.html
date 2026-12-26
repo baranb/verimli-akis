@@ -228,6 +228,7 @@ const $=id=>document.getElementById(id);
 const feed=$('feed');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let st={seen:{},saved:{}};try{Object.assign(st,JSON.parse(localStorage.getItem('akis')||'{}'))}catch(e){}
+if(st.w){const lim=Date.now()-60*864e5;for(const k in st.w)if(st.w[k]<lim)delete st.w[k]}
 const keep=()=>{try{localStorage.setItem('akis',JSON.stringify(st))}catch(e){}};
 let vids=[],chans=[],plat='',cat='',q='',scat='',kplat='',view='feed',focusId=null,focusSeek=0;
 const norm=t=>String(t||'').toLocaleLowerCase('tr');
@@ -328,9 +329,9 @@ function ctl(c,cmd,direct){const f=c.querySelector('iframe');if(!f||!f.contentWi
 let list=[],H=0,scT;const W=3;
 function renderFeed(){
   chips();
-  list=vids.filter(v=>(!plat||pk(v)===plat)&&(!cat||v.category===cat)&&(!st.seen[v.id]||v.id===focusId));
+  list=vids.filter(v=>(!plat||pk(v)===plat)&&(!cat||v.category===cat)&&((!st.seen[v.id]&&!(st.w||{})[v.id])||v.id===focusId));
   act=-1;cards=[];
-  if(!list.length){feed.innerHTML='<div class="empty"><div><h2>Burada video yok</h2>Başka bir sekme seç.</div></div>';return}
+  if(!list.length){const any=vids.some(v=>(!plat||pk(v)===plat)&&(!cat||v.category===cat));feed.innerHTML=any?'<div class="empty"><div><h2>Hepsini izledin 🎉</h2>Yeni videolar her sabah eklenir.<br><br><button class="btn pri" id="again" style="padding:12px 22px">Baştan izle</button></div></div>':'<div class="empty"><div><h2>Burada video yok</h2>Başka bir sekme seç.</div></div>';const ag=$('again');if(ag)ag.onclick=()=>{for(const v of vids)if((!plat||pk(v)===plat)&&(!cat||v.category===cat)){delete st.w?.[v.id];delete st.seen[v.id]}keep();renderFeed()};return}
   H=feed.clientHeight;
   feed.innerHTML=`<div id="track" style="position:relative;height:${list.length*H}px"></div>`;
   let start=0,sk=0;
@@ -344,7 +345,7 @@ function windowAt(i){const tr=$('track');if(!tr)return;
   cards.forEach((el,j)=>{if(el&&Math.abs(j-i)>W){el.remove();delete cards[j]}});
 }
 function activate(i){if(i===act||!cards[i])return;
-    {const id=cards[i].dataset.id;clearTimeout(window.__shT);window.__shT=setTimeout(()=>{st.shown=st.shown||{};if(!st.shown[id]){st.shown[id]=Date.now();keep()}},2500)}
+    {const id=cards[i].dataset.id;clearTimeout(window.__shT);window.__shT=setTimeout(()=>{st.shown=st.shown||{};if(!st.shown[id]){st.shown[id]=Date.now();keep()}},2500);clearTimeout(window.__wT);window.__wT=setTimeout(()=>{st.w=st.w||{};st.w[id]=Date.now();keep()},6000)}
     const prev=act;act=i;
     cards.forEach((c,j)=>{const box=c.querySelector('.v');let f=box.querySelector('iframe');
       if(j===prev&&f){ if(c.dataset.k!=='tt')ctl(c,'pause');box.innerHTML='<div class="ph"><i></i></div>';f=null;delete c.dataset.ready }
