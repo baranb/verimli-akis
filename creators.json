@@ -278,5 +278,26 @@
   "url": "https://www.tiktok.com/@crypto_ghost_",
   "category": "Kripto & finans",
   "why": "Kripto transfer güvenliğini spekülasyonsuz öğretiyor."
+ },
+ {
+  "name": "@infoboxtr",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/infoboxtr/",
+  "category": "Genel kültür",
+  "why": "Gündelik mühendislik sistemlerini kısa ve görsel anlatıyor."
+ },
+ {
+  "name": "@aslinetr",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/aslinetr/",
+  "category": "Tarih & bilim",
+  "why": "Yaygın günlük yaşam efsanelerini bilimle açıklıyor."
+ },
+ {
+  "name": "@beyin_bilimi",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@beyin_bilimi",
+  "category": "Tarih & bilim",
+  "why": "Gündelik davranışları beyin bilimiyle kısaca açıklıyor."
  }
 ]
