@@ -299,5 +299,19 @@
   "url": "https://www.tiktok.com/@beyin_bilimi",
   "category": "Tarih & bilim",
   "why": "Gündelik davranışları beyin bilimiyle kısaca açıklıyor."
+ },
+ {
+  "name": "@oteperde",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@oteperde",
+  "category": "Üretim & kendin yap",
+  "why": "Büyük mühendislik projelerini sade dille açıklıyor."
+ },
+ {
+  "name": "@akeyvizyon",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/akeyvizyon/",
+  "category": "İş & girişim",
+  "why": "Küçük işletme ekonomisini gerçek rakamlarla anlatıyor."
  }
 ]
