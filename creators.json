@@ -313,5 +313,26 @@
   "url": "https://www.instagram.com/akeyvizyon/",
   "category": "İş & girişim",
   "why": "Küçük işletme ekonomisini gerçek rakamlarla anlatıyor."
+ },
+ {
+  "name": "@anlatilmayadeger",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/anlatilmayadeger/",
+  "category": "Tarih & bilim",
+  "why": "Tarihî figürlerin hayatından kısa ve etkili kesitler."
+ },
+ {
+  "name": "@kb3dstudyo",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/kb3dstudyo/",
+  "category": "Üretim & kendin yap",
+  "why": "3D baskı ayarlarını somut deneylerle anlatan pratik ipuçları."
+ },
+ {
+  "name": "@ve.simdi.reklamlar",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/ve.simdi.reklamlar/",
+  "category": "İş & girişim",
+  "why": "Türk markalarının büyüme ve batış hikâyelerini kaynaklı anlatıyor."
  }
 ]
