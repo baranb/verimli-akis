@@ -334,5 +334,26 @@
   "url": "https://www.instagram.com/ve.simdi.reklamlar/",
   "category": "İş & girişim",
   "why": "Türk markalarının büyüme ve batış hikâyelerini kaynaklı anlatıyor."
+ },
+ {
+  "name": "@merakbit",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/merakbit/",
+  "category": "Tarih & bilim",
+  "why": "Gündelik şeylerin tarihsel kökenini kısa ve net anlatıyor."
+ },
+ {
+  "name": "@underground.engineer",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@underground.engineer",
+  "category": "Tarih & bilim",
+  "why": "Mühendislik çözümlerini basit animasyonlarla açıklıyor."
+ },
+ {
+  "name": "@zahid.durmus",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/zahid.durmus/",
+  "category": "Kripto & finans",
+  "why": "Kişisel finans konularını hesaplarla anlatıyor."
  }
 ]
