@@ -355,5 +355,26 @@
   "url": "https://www.instagram.com/zahid.durmus/",
   "category": "Kripto & finans",
   "why": "Kişisel finans konularını hesaplarla anlatıyor."
+ },
+ {
+  "name": "@oteperde",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/oteperde/",
+  "category": "Tarih & bilim",
+  "why": "Tünel ve mühendislik yapılarını kısa ve net anlatıyor."
+ },
+ {
+  "name": "@lazerakademisi",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/lazerakademisi/",
+  "category": "Üretim & kendin yap",
+  "why": "Lazer kesimdeki pratik sorunlara çözüm odaklı ipuçları veriyor."
+ },
+ {
+  "name": "@emreerdal_",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@emreerdal_",
+  "category": "İş & girişim",
+  "why": "Yurt dışında restoran işletmenin gerçek rakamlarını anlatıyor."
  }
 ]
