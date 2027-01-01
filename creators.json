@@ -376,5 +376,26 @@
   "url": "https://www.tiktok.com/@emreerdal_",
   "category": "İş & girişim",
   "why": "Yurt dışında restoran işletmenin gerçek rakamlarını anlatıyor."
+ },
+ {
+  "name": "@trevors_history_reels",
+  "platform": "Instagram",
+  "url": "https://www.instagram.com/trevors_history_reels/",
+  "category": "Tarih & bilim",
+  "why": "Güncel olayları numaralı kısa serilerle tarihsel bağlama oturtuyor."
+ },
+ {
+  "name": "@borsapusulasitr",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@borsapusulasitr",
+  "category": "Kripto & finans",
+  "why": "Borsa iddialarını uzun dönem BIST verisiyle test ediyor."
+ },
+ {
+  "name": "@hidrolik.kafa",
+  "platform": "TikTok",
+  "url": "https://www.tiktok.com/@hidrolik.kafa",
+  "category": "Tarih & bilim",
+  "why": "İş makineleri ve hidrolik sistemleri sade anlatıyor."
  }
 ]
